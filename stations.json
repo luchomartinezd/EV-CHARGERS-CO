@@ -1,0 +1,71 @@
+{
+  "updatedAt": "2026-12-14T23:30:00.000Z",
+  "stations": [
+    {
+      "id": "upme-01",
+      "name": "C.C. Gran Plaza Soacha",
+      "operator": "Enel X Way",
+      "city": "Soacha",
+      "address": "Cra. 7 # 32-35, Soacha",
+      "connectors": "Tipo 2",
+      "powerKw": 22,
+      "lat": 4.5858,
+      "lng": -74.2127
+    },
+    {
+      "id": "upme-02",
+      "name": "C.C. Plaza Claro",
+      "operator": "Enel X Way / Tesla",
+      "city": "Bogotá D.C.",
+      "address": "Cra. 68A # 24B-10, Bogotá",
+      "connectors": "CCS2 / Tipo 2",
+      "powerKw": 50,
+      "lat": 4.6562,
+      "lng": -74.1118
+    },
+    {
+      "id": "upme-03",
+      "name": "PriceSmart Calle 26 / Av. Boyacá",
+      "operator": "Terpel Voltex",
+      "city": "Bogotá D.C.",
+      "address": "Av. Calle 26 # 69D-91, Bogotá",
+      "connectors": "CCS2 / Tipo 2",
+      "powerKw": 60,
+      "lat": 4.6634,
+      "lng": -74.1165
+    },
+    {
+      "id": "upme-04",
+      "name": "C.C. Andino",
+      "operator": "Enel X Way / Tesla",
+      "city": "Bogotá D.C.",
+      "address": "Cra. 11 # 82-71, Bogotá",
+      "connectors": "CCS2 / Tipo 2",
+      "powerKw": 50,
+      "lat": 4.6668,
+      "lng": -74.0528
+    },
+    {
+      "id": "upme-05",
+      "name": "EDS Terpel Voltex Autopista Sur",
+      "operator": "Terpel Voltex",
+      "city": "Bogotá D.C.",
+      "address": "Autopista Sur # 62-40, Bogotá",
+      "connectors": "CCS2 / Tipo 2",
+      "powerKw": 50,
+      "lat": 4.5968,
+      "lng": -74.1565
+    },
+    {
+      "id": "upme-06",
+      "name": "C.C. Multiplaza",
+      "operator": "Enel X Way",
+      "city": "Bogotá D.C.",
+      "address": "Calle 19A # 72-57, Bogotá",
+      "connectors": "CCS2 / Tipo 2",
+      "powerKw": 50,
+      "lat": 4.6524,
+      "lng": -74.1265
+    }
+  ]
+}
