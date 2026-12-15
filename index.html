@@ -9,7 +9,8 @@
   <meta name="theme-color" content="#101114">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="512x512" href="/EV-CHARGERS-CO/icon.png">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <title>EV Chargers Co</title>
   <style>
     :root {
@@ -229,9 +230,10 @@
 <div id="map"></div>
 <div class="bottom-sheet" id="station-sheet"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+   integrity="sha256-20nQCchB9co0qIjJZRGuk1eGTK+ZcEPMoiuDZmHHoiM=" crossorigin=""></script>
 <script>
-const LIVE_JSON_URL = "https://raw.githubusercontent.com/luchomartinezd/EV-CHARGERS-CO/main/stations.json";
+const LIVE_JSON_URL = "./stations.json";
 
 let allStations = [];
 let activeFilter = "ALL";
@@ -245,6 +247,9 @@ const OCPI_META = {
   PLANNED: { label: "PLANNED · Próxima", color: "#9CA3AF" },
   UNKNOWN: { label: "UNKNOWN · Sin dato", color: "#9CA3AF" }
 };
+
+// Coordenadas de Bogotá como valor inicial (se actualiza con geolocalización)
+let userCoords = { lat: 4.711, lng: -74.0721 };
 
 // OpenStreetMap Estándar
 const map = L.map("map", { zoomControl: false }).setView([userCoords.lat, userCoords.lng], 12);
@@ -419,11 +424,24 @@ async function loadStations(force = false) {
         renderMarkers();
       }
     }
-  } catch (e) {}
+  } catch (e) {
+    console.error('Error cargando estaciones:', e);
+    document.getElementById('count-pill').textContent = '⚠ Sin datos';
+  }
 }
 
 locateUser();
 loadStations(false);
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/EV-CHARGERS-CO/sw.js')
+        .then(reg => console.log('SW registrado:', reg.scope))
+        .catch(err => console.warn('SW no disponible:', err));
+    });
+  }
 </script>
 </body>
 </html>
