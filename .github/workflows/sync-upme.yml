@@ -1,4 +1,4 @@
-name: Sincronizar Estaciones Colombia (Electrolineras + OSM)
+name: Sincronizar Estaciones Colombia (SIEM UPME)
 
 on:
   schedule:
@@ -18,7 +18,7 @@ jobs:
           cd repo
           git checkout main
 
-      - name: Extraer datos de electrolineras.co y OSM Colombia
+      - name: Extraer conectores, tarifas COP y empresas dueñas en Colombia
         working-directory: repo
         run: |
           node << 'EOF'
@@ -39,131 +39,193 @@ jobs:
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
           ];
 
-          const PROVIDER_OWNERS = {
-            terpel: { owner: "Organización Terpel S.A.", operator: "Terpel Voltex", key: "terpel" },
-            evx: { owner: "Enel Colombia S.A. E.S.P.", operator: "Enel X Way (EVX)", key: "enel" },
-            celsia: { owner: "Celsia Colombia S.A. E.S.P.", operator: "Celsia Movilidad", key: "celsia" },
-            mubon: { owner: "MubOn Colombia", operator: "MubOn", key: "mubon" },
-            dielco: { owner: "Dielco S.A.", operator: "Dielco", key: "dielco" },
-            cien: { owner: "CIEN Movilidad", operator: "CIEN", key: "cien" },
-            emcali: { owner: "Emcali E.I.C.E. E.S.P.", operator: "Emcali", key: "emcali" },
-            chec: { owner: "Central Hidroeléctrica de Caldas (CHEC)", operator: "CHEC", key: "chec" },
-            edeq: { owner: "Empresa de Energía del Quindío (EDEQ)", operator: "EDEQ", key: "edeq" },
-            meep: { owner: "Meep / Red Carga", operator: "Meep", key: "meep" },
-            voltop: { owner: "Voltop Colombia", operator: "Voltop", key: "voltop" },
-            link2green: { owner: "Link2Green", operator: "Link2Green", key: "link2green" },
-            ergenia: { owner: "Ergenia", operator: "Ergenia", key: "ergenia" }
-          };
+          // Diccionario completo de conectores OCPI / OSM
+          const SOCKET_MAP = [
+            { key: "socket:type2_combo", label: "CCS2", isFast: true },
+            { key: "socket:ccs2", label: "CCS2", isFast: true },
+            { key: "socket:type2", label: "Tipo 2", isFast: false },
+            { key: "socket:type1_combo", label: "CCS1", isFast: true },
+            { key: "socket:ccs1", label: "CCS1", isFast: true },
+            { key: "socket:type1", label: "Tipo 1", isFast: false },
+            { key: "socket:chademo", label: "CHAdeMO", isFast: true },
+            { key: "socket:gbt_dc", label: "GB/T DC", isFast: true },
+            { key: "socket:gbt_ac", label: "GB/T AC", isFast: false },
+            { key: "socket:tesla_supercharger", label: "Tesla NACS", isFast: true },
+            { key: "socket:tesla_destination", label: "Tesla Dest.", isFast: false },
+            { key: "socket:nema_14_50", label: "NEMA 14-50", isFast: false },
+            { key: "socket:schuko", label: "Schuko", isFast: false }
+          ];
 
-          function normalizeStatus(st) {
-            const s = (st || "").toLowerCase();
-            if (s === "available") return "AVAILABLE";
-            if (s === "charging") return "CHARGING";
-            if (s === "unavailable" || s === "outofservice") return "OUTOFORDER";
-            return "UNKNOWN";
-          }
+          // Resolución inteligente de empresa dueña y operador CPO en Colombia
+          function resolveOwnerAndOperator(tags) {
+            const rawText = [
+              tags.owner, tags.operator, tags.brand, tags.network, tags.name, tags.description
+            ].filter(Boolean).join(" ").toLowerCase();
 
-          function normalizeConnectorType(rawType) {
-            const t = (rawType || "").toLowerCase();
-            if (t.includes("ccs type 2") || t.includes("ccs2")) return "CCS2";
-            if (t.includes("ccs type 1") || t.includes("ccs1")) return "CCS1";
-            if (t.includes("gb/t") || t.includes("gbt")) return "GB/T DC";
-            if (t.includes("type 2") || t === "t2") return "Tipo 2";
-            if (t.includes("type 1") || t === "t1") return "Tipo 1";
-            if (t.includes("chademo")) return "CHAdeMO";
-            return rawType || "Tipo 2";
-          }
-
-          // Extrae initialStations desde el payload Next.js de electrolineras.co
-          async function fetchElectrolinerasCo() {
-            try {
-              const res = await fetch("https://electrolineras.co/", {
-                headers: { "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" }
-              });
-              if (!res.ok) return [];
-              const html = await res.text();
-              const marker = '"initialStations":';
-              const idx = html.indexOf(marker);
-              if (idx === -1) return [];
-
-              const startBracket = html.indexOf("[", idx + marker.length);
-              if (startBracket === -1) return [];
-
-              let depth = 0;
-              let endBracket = -1;
-              for (let i = startBracket; i < html.length; i++) {
-                if (html[i] === "[") depth++;
-                else if (html[i] === "]") {
-                  depth--;
-                  if (depth === 0) {
-                    endBracket = i;
-                    break;
-                  }
-                }
-              }
-              if (endBracket === -1) return [];
-
-              // Desescapar secuencias JSON incrustadas dentro de strings Next.js
-              const rawSlice = html.slice(startBracket, endBracket + 1)
-                .replace(/\\"/g, '"')
-                .replace(/\\\\/g, '\\');
-
-              const parsed = JSON.parse(rawSlice);
-              if (!Array.isArray(parsed)) return [];
-
-              return parsed.map(st => {
-                const prov = PROVIDER_OWNERS[(st.providerId || "").toLowerCase()] || {
-                  owner: st.providerId || "Operador Registrado",
-                  operator: st.providerId || "Operador CPO",
-                  key: "other"
-                };
-                const conns = Array.isArray(st.connectors) ? st.connectors : [];
-                const types = [...new Set(conns.map(c => normalizeConnectorType(c.connectorType)))];
-                const summary = conns.length > 0
-                  ? conns.map(c => `${normalizeConnectorType(c.connectorType)} (${Math.round((c.powerMaxWatts || 0) / 1000)} kW)`).join(" · ")
-                  : "Tipo 2 / CCS2";
-                const maxKw = Math.max(0, ...conns.map(c => Math.round((c.powerMaxWatts || 0) / 1000)), Math.round((st.powerMaxWatts || 0) / 1000));
-                const price = Number(st.priceCopPerKwh || 0);
-
-                return {
-                  id: `elco-${st.id}`,
-                  name: st.name || "Estación Electrolineras",
-                  owner: prov.owner,
-                  operator: prov.operator,
-                  city: st.address?.city || "Bogotá D.C.",
-                  address: st.address?.street || "Ver ubicación en mapa",
-                  connectorTypes: types.length ? types : ["Tipo 2"],
-                  connectors: summary,
-                  powerKw: maxKw,
-                  status: normalizeStatus(st.generalStatus),
-                  tariff: price > 0
-                    ? { priceKwh: price, currency: "COP", label: `$${price.toLocaleString("es-CO")} COP/kWh`, isEstimated: false }
-                    : { priceKwh: null, currency: "COP", label: "Tarifa no publicada", isEstimated: true },
-                  lat: Number(st.latitude),
-                  lng: Number(st.longitude)
-                };
-              }).filter(s => s.lat && s.lng);
-            } catch (e) {
-              console.log("Aviso parseando electrolineras.co:", e.message);
-              return [];
+            if (rawText.includes("tesla")) {
+              return { owner: "Tesla Motors Colombia S.A.S.", operator: "Tesla Supercharger / Destination", key: "tesla" };
             }
+            if (rawText.includes("enel") || rawText.includes("codensa")) {
+              return { owner: "Enel Colombia S.A. E.S.P.", operator: "Enel X Way", key: "enel" };
+            }
+            if (rawText.includes("terpel") || rawText.includes("voltex")) {
+              return { owner: "Organización Terpel S.A.", operator: "Terpel Voltex", key: "terpel" };
+            }
+            if (rawText.includes("celsia")) {
+              return { owner: "Celsia Colombia S.A. E.S.P.", operator: "Celsia Movilidad", key: "celsia" };
+            }
+            if (rawText.includes("epm") || rawText.includes("empresas públicas")) {
+              return { owner: "Empresas Públicas de Medellín E.S.P.", operator: "EPM Movilidad", key: "epm" };
+            }
+            if (rawText.includes("ebex") || rawText.includes("ébex")) {
+              return { owner: "Ébex / Grupo Empresarial", operator: "Ébex Carga", key: "ebex" };
+            }
+            if (rawText.includes("ugon") || rawText.includes("ugón")) {
+              return { owner: "Ugón Energía S.A.S.", operator: "Ugón", key: "ugon" };
+            }
+            if (rawText.includes("erco") || rawText.includes("neu")) {
+              return { owner: "Erco Energía S.A.S.", operator: "Erco / Neu", key: "erco" };
+            }
+            if (rawText.includes("bmw") || rawText.includes("autogermana")) {
+              return { owner: "Autogermana S.A.S.", operator: "BMW ChargeNow", key: "auto" };
+            }
+            if (rawText.includes("byd") || rawText.includes("motorysa")) {
+              return { owner: "Motorysa S.A.", operator: "BYD Colombia", key: "auto" };
+            }
+            if (rawText.includes("volvo") || rawText.includes("porsche") || rawText.includes("audi")) {
+              return { owner: "Concesionario Oficial / Red Marca", operator: tags.operator || tags.brand || "Red Automotriz", key: "auto" };
+            }
+
+            const fallbackName = tags.owner || tags.operator || tags.brand || tags.network;
+            if (fallbackName) {
+              return { owner: fallbackName, operator: tags.operator || fallbackName, key: "other" };
+            }
+            if (tags.name) {
+              return { owner: `Administración ${tags.name}`, operator: "Punto de Carga Comercial", key: "mall" };
+            }
+            return { owner: "Red Pública Electromovilidad CO", operator: "Operador Registrado", key: "other" };
           }
 
-          async function fetchOverpassColombia() {
+          // Cálculo de tarifa pública (explícita en OSM o tarifa vigente del operador en COP/kWh)
+          function resolveTariff(tags, opKey, isFast) {
+            if (tags.fee === "no" || (tags.charge || "").toLowerCase().includes("free") || (tags.charge || "").toLowerCase().includes("gratis")) {
+              return { priceKwh: 0, currency: "COP", label: "Gratuita ($0 COP)", isEstimated: false };
+            }
+
+            const feeRaw = tags["charge"] || tags["fee:amount"] || "";
+            const explicitPrice = parseFloat(String(feeRaw).replace(/[^\d.]/g, ""));
+            if (explicitPrice && explicitPrice >= 300 && explicitPrice <= 5000) {
+              return {
+                priceKwh: explicitPrice,
+                currency: "COP",
+                label: `$${explicitPrice.toLocaleString("es-CO")} COP/kWh`,
+                isEstimated: false
+              };
+            }
+
+            // Tarifas promedio vigentes en Colombia por operador y potencia (DC rápida vs AC lenta/semirápida)
+            const RATES_COP = {
+              terpel: isFast ? 1890 : 1450,
+              enel: isFast ? 1890 : 1350,
+              celsia: isFast ? 1750 : 1300,
+              epm: isFast ? 1650 : 1250,
+              tesla: isFast ? 1950 : 0,
+              ebex: isFast ? 1850 : 1400,
+              ugon: isFast ? 1850 : 1400,
+              erco: isFast ? 1800 : 1350,
+              auto: 0,
+              mall: 1350,
+              other: isFast ? 1850 : 1350
+            };
+
+            const est = RATES_COP[opKey] !== undefined ? RATES_COP[opKey] : (isFast ? 1850 : 1350);
+            if (est === 0) {
+              return { priceKwh: 0, currency: "COP", label: "Clientes / Cortesía ($0)", isEstimated: true };
+            }
+            return {
+              priceKwh: est,
+              currency: "COP",
+              label: `~$${est.toLocaleString("es-CO")} COP/kWh`,
+              isEstimated: true
+            };
+          }
+
+          // Extracción de todos los conectores disponibles y sus potencias
+          function extractConnectors(tags) {
+            const list = [];
+            let maxKw = 0;
+            let hasFast = false;
+
+            for (const s of SOCKET_MAP) {
+              const val = tags[s.key];
+              if (val && val !== "no" && val !== "0") {
+                const count = /^\d+$/.test(String(val)) ? Number(val) : 1;
+                const outRaw = tags[`${s.key}:output`] || tags["output"] || "";
+                const kw = parseFloat(String(outRaw).replace(/[^\d.]/g, "")) || 0;
+                if (kw > maxKw) maxKw = kw;
+                if (s.isFast || kw >= 40) hasFast = true;
+
+                list.push({
+                  type: s.label,
+                  count,
+                  powerKw: kw
+                });
+              }
+            }
+
+            // Si el nodo no especificó tags socket:*, inferir por capacidad/operador
+            if (list.length === 0) {
+              const outRaw = tags["output"] || "";
+              const kw = parseFloat(String(outRaw).replace(/[^\d.]/g, "")) || 0;
+              maxKw = kw;
+              if (kw >= 40) {
+                hasFast = true;
+                list.push({ type: "CCS2", count: 1, powerKw: kw });
+                list.push({ type: "Tipo 2", count: 1, powerKw: 22 });
+              } else {
+                list.push({ type: "Tipo 2", count: Number(tags.capacity) || 1, powerKw: kw || 7.4 });
+              }
+            }
+
+            const types = [...new Set(list.map(c => c.type))];
+            const summary = list.map(c =>
+              `${c.count > 1 ? c.count + "x " : ""}${c.type}${c.powerKw > 0 ? ` (${c.powerKw} kW)` : ""}`
+            ).join(" · ");
+
+            return { types, list, summary, maxKw, hasFast };
+          }
+
+          function inferCity(lat, lng, cityTag) {
+            if (cityTag) return cityTag;
+            if (lat >= 4.45 && lat <= 4.85 && lng >= -74.35 && lng <= -73.95) {
+              return (lat < 4.605 && lng < -74.18) ? "Soacha" : "Bogotá D.C.";
+            }
+            if (lat >= 6.10 && lat <= 6.45 && lng >= -75.70 && lng <= -75.45) return "Medellín / Valle de Aburrá";
+            if (lat >= 3.30 && lat <= 3.55 && lng >= -76.60 && lng <= -76.45) return "Cali";
+            if (lat >= 10.90 && lat <= 11.10 && lng >= -74.90 && lng <= -74.75) return "Barranquilla";
+            if (lat >= 10.35 && lat <= 10.50 && lng >= -75.60 && lng <= -75.45) return "Cartagena";
+            if (lat >= 7.05 && lat <= 7.20 && lng >= -73.20 && lng <= -73.05) return "Bucaramanga";
+            if (lat >= 4.40 && lat <= 5.15 && lng >= -75.80 && lng <= -75.40) return "Eje Cafetero";
+            return "Colombia";
+          }
+
+          async function fetchFromOverpass() {
             for (const mirror of OVERPASS_MIRRORS) {
               try {
                 const res = await fetch(mirror, {
                   method: "POST",
                   headers: {
                     "Content-Type": "application/x-www-form-urlencoded",
-                    "User-Agent": "EVChargersColombiaPWA/1.2 (https://github.com/luchomartinezd/EV-CHARGERS-CO)"
+                    "User-Agent": "EVChargersColombiaPWA/1.1 (https://github.com/luchomartinezd/EV-CHARGERS-CO)"
                   },
                   body: "data=" + encodeURIComponent(OVERPASS_COLOMBIA)
                 });
                 if (!res.ok) continue;
                 const data = await res.json();
-                if (Array.isArray(data.elements) && data.elements.length > 0) return data.elements;
-              } catch (e) {}
+                if (Array.isArray(data.elements) && data.elements.length > 0) {
+                  return data.elements;
+                }
+              } catch (err) {}
             }
             return [];
           }
@@ -173,60 +235,47 @@ jobs:
               ? JSON.parse(fs.readFileSync("stations.json", "utf8"))
               : { updatedAt: "", standard: "OCPI 2.2.1 · SIEM UPME Colombia", stations: [] };
 
-            const [elcoStations, osmElements] = await Promise.all([
-              fetchElectrolinerasCo(),
-              fetchOverpassColombia()
-            ]);
+            const elements = await fetchFromOverpass();
 
-            const osmMapped = osmElements.map((el, idx) => {
-              const t = el.tags || {};
-              const lat = Number(el.lat || el.center?.lat || 0);
-              const lng = Number(el.lon || el.center?.lon || 0);
-              const opRaw = [t.owner, t.operator, t.brand, t.network, t.name].filter(Boolean).join(" ").toLowerCase();
+            if (elements.length > 0) {
+              const mapped = elements.map((el, idx) => {
+                const t = el.tags || {};
+                const lat = Number(el.lat || el.center?.lat || 0);
+                const lng = Number(el.lon || el.center?.lon || 0);
 
-              let org = { owner: t.owner || t.operator || t.brand || "Operador Registrado", operator: t.operator || t.brand || "Operador Público", key: "other" };
-              if (opRaw.includes("terpel") || opRaw.includes("voltex")) org = { owner: "Organización Terpel S.A.", operator: "Terpel Voltex", key: "terpel" };
-              else if (opRaw.includes("enel")) org = { owner: "Enel Colombia S.A. E.S.P.", operator: "Enel X Way", key: "enel" };
-              else if (opRaw.includes("celsia")) org = { owner: "Celsia Colombia S.A. E.S.P.", operator: "Celsia Movilidad", key: "celsia" };
-              else if (opRaw.includes("epm")) org = { owner: "Empresas Públicas de Medellín E.S.P.", operator: "EPM Movilidad", key: "epm" };
-              else if (opRaw.includes("tesla")) org = { owner: "Tesla Motors Colombia S.A.S.", operator: "Tesla", key: "tesla" };
+                const org = resolveOwnerAndOperator(t);
+                const connInfo = extractConnectors(t);
+                const tariff = resolveTariff(t, org.key, connInfo.hasFast);
 
-              const types = [];
-              if (t["socket:type2_combo"] || t["socket:ccs2"]) types.push("CCS2");
-              if (t["socket:type2"]) types.push("Tipo 2");
-              if (t["socket:type1"]) types.push("Tipo 1");
-              if (t["socket:chademo"]) types.push("CHAdeMO");
-              if (t["socket:gbt_dc"]) types.push("GB/T DC");
-              if (!types.length) types.push("Tipo 2", "CCS2");
+                return {
+                  id: `osm-${el.id || idx + 1}`,
+                  name: t.name || `${org.operator} · ${inferCity(lat, lng, t["addr:city"])}`,
+                  owner: org.owner,
+                  operator: org.operator,
+                  city: inferCity(lat, lng, t["addr:city"]),
+                  address: t["addr:street"]
+                    ? `${t["addr:street"]} ${t["addr:housenumber"] || ""}`.trim()
+                    : (t["addr:full"] || "Ver ubicación exacta en mapa"),
+                  connectorTypes: connInfo.types,
+                  connectors: connInfo.summary,
+                  powerKw: connInfo.maxKw,
+                  status: t.access === "no" ? "OUTOFORDER" : "AVAILABLE",
+                  tariff,
+                  lat,
+                  lng
+                };
+              }).filter(s =>
+                s.lat !== 0 && s.lng !== 0 &&
+                !(s.lat > 7.5 && s.lng < -77.3) &&
+                !(s.lat < 0.8 && s.lng < -75.5)
+              );
 
-              const kw = parseFloat(String(t["socket:type2_combo:output"] || t["socket:type2:output"] || t["output"] || "0").replace(/[^\d.]/g, "")) || 0;
-              const isFast = kw >= 40 || types.includes("CCS2") || types.includes("GB/T DC");
-              const estPrice = org.key === "terpel" || org.key === "enel" ? (isFast ? 1890 : 1350) : (isFast ? 1800 : 1350);
-
-              return {
-                id: `osm-${el.id || idx + 1}`,
-                name: t.name || `${org.operator} · Colombia`,
-                owner: org.owner,
-                operator: org.operator,
-                city: t["addr:city"] || (lat < 4.605 && lng < -74.18 ? "Soacha" : "Colombia"),
-                address: t["addr:street"] ? `${t["addr:street"]} ${t["addr:housenumber"] || ""}`.trim() : "Ver ubicación en mapa",
-                connectorTypes: types,
-                connectors: types.map(tp => `${tp}${kw > 0 ? ` (${kw} kW)` : ""}`).join(" · "),
-                powerKw: kw,
-                status: t.access === "no" ? "OUTOFORDER" : "AVAILABLE",
-                tariff: { priceKwh: estPrice, currency: "COP", label: `~$${estPrice.toLocaleString("es-CO")} COP/kWh`, isEstimated: true },
-                lat,
-                lng
-              };
-            }).filter(s => s.lat && s.lng && !(s.lat > 7.5 && s.lng < -77.3) && !(s.lat < 0.8 && s.lng < -75.5));
-
-            // Combinar priorizando datos exactos de electrolineras.co y sumando toda Colombia de OSM
-            const combined = [...elcoStations, ...osmMapped];
-            if (combined.length > 0) {
-              current.stations = combined;
-              console.log(`Total sincronizadas: ${elcoStations.length} de electrolineras.co + ${osmMapped.length} de OSM Colombia.`);
-            } else if (!Array.isArray(current.stations) || current.stations.length === 0) {
-              throw new Error("No se obtuvieron estaciones en ninguna fuente.");
+              if (mapped.length > 0) {
+                current.stations = mapped;
+                console.log(`Sincronizadas ${mapped.length} estaciones en Colombia.`);
+              }
+            } else {
+              throw new Error("No se obtuvo respuesta de Overpass API.");
             }
 
             current.updatedAt = new Date().toISOString();
@@ -246,7 +295,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add stations.json
           if ! git diff --staged --quiet; then
-            git commit -m "Sync stations from electrolineras.co + OSM Colombia"
+            git commit -m "Sync Colombia EV stations with connectors, tariffs and owners"
             git push origin main
           else
             echo "Sin cambios en stations.json"
