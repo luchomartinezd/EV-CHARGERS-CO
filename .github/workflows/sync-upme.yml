@@ -2,7 +2,7 @@ name: Sincronizar Estaciones Colombia (SIEM UPME)
 
 on:
   schedule:
-    - cron: '0 11 * * 1'
+    - cron: '0 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -266,8 +266,8 @@ jobs:
                 };
               }).filter(s =>
                 s.lat !== 0 && s.lng !== 0 &&
-                !(s.lat > 7.5 && s.lng < -77.3) &&
-                !(s.lat < 0.8 && s.lng < -75.5)
+                s.lat >= -4.2 && s.lat <= 12.4 &&
+                s.lng >= -81.8 && s.lng <= -66.8
               );
 
               if (mapped.length > 0) {
