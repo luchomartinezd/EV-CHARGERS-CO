@@ -1,0 +1,89 @@
+name: Sincronizar Estaciones UPME SIEM
+
+on:
+  schedule:
+    # Se ejecuta cada lunes a las 6:00 AM hora Colombia (11:00 UTC)
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-stations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio (soporte SHA-256)
+        run: |
+          git clone "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          git checkout main
+
+      - name: Consultar SIEM UPME / Datos Abiertos y generar stations.json
+        working-directory: repo
+        run: |
+          node << 'EOF'
+          const fs = require("fs");
+
+          // Endpoint de Datos Abiertos Colombia / UPME (ajustable al ID de dataset SIEM vigente)
+          const UPME_API_URL = process.env.UPME_ENDPOINT || "https://www.datos.gov.co/resource/7q47-3s6z.json?$limit=1000";
+
+          async function run() {
+            const existing = fs.existsSync("stations.json")
+              ? JSON.parse(fs.readFileSync("stations.json", "utf8"))
+              : { updatedAt: "", stations: [] };
+
+            try {
+              const res = await fetch(UPME_API_URL, {
+                headers: { "User-Agent": "EVChargersPWA/1.0", "Accept": "application/json" }
+              });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const raw = await res.json();
+
+              if (Array.isArray(raw) && raw.length > 0) {
+                const normalized = raw
+                  .filter(item => {
+                    const dept = (item.departamento || item.dpto || "").toLowerCase();
+                    return dept.includes("bogot") || dept.includes("cundinamarca");
+                  })
+                  .map((item, idx) => ({
+                    id: item.id || `upme-${idx + 1}`,
+                    name: item.nombre_estacion || item.estacion || item.nombre || "Estación Pública",
+                    operator: item.operador || item.empresa || "Operador",
+                    city: item.municipio || item.ciudad || "Bogotá / Cundinamarca",
+                    address: item.direccion || "Ver en mapa",
+                    connectors: item.tipo_conector || item.conectores || "Tipo 2 / CCS2",
+                    powerKw: Number(item.potencia_kw || item.potencia || 0),
+                    lat: Number(item.latitud || item.lat || 0),
+                    lng: Number(item.longitud || item.lon || item.lng || 0)
+                  }))
+                  .filter(s => s.lat !== 0 && s.lng !== 0);
+
+                if (normalized.length > 0) {
+                  existing.stations = normalized;
+                  console.log(`Sincronizadas ${normalized.length} estaciones en Bogotá/Cundinamarca.`);
+                }
+              }
+            } catch (err) {
+              console.log("Aviso de red al consultar UPME, conservando respaldo local:", err.message);
+            }
+
+            existing.updatedAt = new Date().toISOString();
+            fs.writeFileSync("stations.json", JSON.stringify(existing, null, 2));
+          }
+
+          run();
+          EOF
+
+      - name: Guardar cambios en el repositorio
+        working-directory: repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add stations.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Sync estaciones carga UPME SIEM"
+            git push origin main
+          else
+            echo "Sin cambios nuevos en stations.json"
+          fi
