@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EV Chargers">
+  <meta name="theme-color" content="#101114">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="512x512" href="/EV-CHARGERS-CO/icon.png">
+  <title>EV Chargers · Bogotá & Soacha</title>
+  <style>
+    :root {
+      --bg: #101114;
+      --card: #1C1E23;
+      --card-2: #252830;
+      --border: rgba(255,255,255,0.09);
+      --green: #00D26A;
+      --blue: #3B82F6;
+      --text: #FFFFFF;
+      --sub: #A0A5B1;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+      padding: calc(env(safe-area-inset-top, 14px) + 8px) 16px 40px 16px;
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0 14px 0; position: sticky; top: 0;
+      background: rgba(16,17,20,0.9); backdrop-filter: blur(18px); z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-bar { width: 4px; height: 22px; background: var(--green); border-radius: 2px; box-shadow: 0 0 12px rgba(0,210,106,0.5); }
+    .brand-title { font-size: 18px; font-weight: 800; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .badge-upme {
+      background: rgba(0,210,106,0.14); color: var(--green); border: 1px solid rgba(0,210,106,0.35);
+      font-size: 10.5px; font-weight: 700; padding: 5px 9px; border-radius: 99px;
+    }
+    .icon-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      width: 32px; height: 32px; border-radius: 50%; font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .search-box {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 14px; border-radius: 14px;
+      font-size: 14px; margin-bottom: 10px; outline: none;
+    }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
+    .chip {
+      background: var(--card); border: 1px solid var(--border); color: var(--sub);
+      padding: 7px 13px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--green); color: #08120C; border-color: var(--green); }
+    .gps-status { font-size: 11.5px; color: var(--sub); margin-bottom: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .st-name { font-size: 16px; font-weight: 700; line-height: 1.25; }
+    .st-op { font-size: 12px; color: var(--green); font-weight: 600; margin-top: 3px; }
+    .dist-pill {
+      background: var(--card-2); padding: 5px 9px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .st-addr { font-size: 12.5px; color: var(--sub); margin: 8px 0 10px 0; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tag {
+      background: rgba(255,255,255,0.06); padding: 4px 8px; border-radius: 7px;
+      font-size: 11px; font-weight: 600; color: #E5E7EB;
+    }
+    .tag.fast { background: rgba(59,130,246,0.18); color: #60A5FA; }
+    .nav-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .nav-btn {
+      text-decoration: none; text-align: center; padding: 10px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; display: block;
+    }
+    .btn-maps { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-waze { background: rgba(59,130,246,0.2); color: #60A5FA; border: 1px solid rgba(59,130,246,0.35); }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">
+    <div class="brand-bar"></div>
+    <div class="brand-title">EV CHARGERS CO</div>
+  </div>
+  <div class="header-actions">
+    <div class="badge-upme">SIEM UPME</div>
+    <button class="icon-btn" onclick="locateUser()" title="Mi ubicación">📍</button>
+    <button class="icon-btn" onclick="loadStations(true)" title="Actualizar">↻</button>
+  </div>
+</div>
+
+<input type="text" id="search" class="search-box" placeholder="Buscar estación, centro comercial o dirección..." oninput="renderList()">
+
+<div class="filters">
+  <button class="chip active" onclick="setFilter('ALL', this)">Todos</button>
+  <button class="chip" onclick="setFilter('CCS2', this)">⚡ Carga Rápida (CCS2)</button>
+  <button class="chip" onclick="setFilter('TIPO 2', this)">🔌 AC (Tipo 2)</button>
+  <button class="chip" onclick="setFilter('SOACHA', this)">📍 Soacha</button>
+</div>
+
+<div class="gps-status" id="gps-info">Calculando distancias desde Ciudad Verde, Soacha...</div>
+<div id="stations-list"></div>
+
+<script>
+const LIVE_JSON_URL = "https://raw.githubusercontent.com/luchomartinezd/EV-CHARGERS-CO/main/stations.json";
+// Coordenadas de referencia por defecto: Ciudad Verde, Soacha
+let userCoords = { lat: 4.5975, lng: -74.2255, isLive: false };
+let allStations = [];
+let activeFilter = "ALL";
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function locateUser() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, isLive: true };
+      document.getElementById("gps-info").textContent = "📍 Ordenado por distancia desde tu ubicación GPS actual";
+      renderList();
+    },
+    () => {
+      document.getElementById("gps-info").textContent = "📍 Ordenado desde Ciudad Verde, Soacha (activa GPS para distancia exacta)";
+    },
+    { enableHighAccuracy: true, timeout: 6000 }
+  );
+}
+
+function setFilter(filter, btn) {
+  activeFilter = filter;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderList();
+}
+
+function renderList() {
+  const query = document.getElementById("search").value.toLowerCase().trim();
+  const enriched = allStations
+    .map(s => ({ ...s, dist: haversineKm(userCoords.lat, userCoords.lng, s.lat, s.lng) }))
+    .filter(s => {
+      const matchText = !query ||
+        s.name.toLowerCase().includes(query) ||
+        s.address.toLowerCase().includes(query) ||
+        s.operator.toLowerCase().includes(query) ||
+        s.city.toLowerCase().includes(query);
+      if (!matchText) return false;
+      if (activeFilter === "CCS2") return s.connectors.toUpperCase().includes("CCS2") || s.powerKw >= 40;
+      if (activeFilter === "TIPO 2") return s.connectors.toUpperCase().includes("TIPO 2") || s.connectors.toUpperCase().includes("TYPE 2");
+      if (activeFilter === "SOACHA") return s.city.toLowerCase().includes("soacha");
+      return true;
+    })
+    .sort((a, b) => a.dist - b.dist);
+
+  document.getElementById("stations-list").innerHTML = enriched.map(s => `
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="st-name">${s.name}</div>
+          <div class="st-op">${s.operator} · ${s.city}</div>
+        </div>
+        <div class="dist-pill">${s.dist.toFixed(1)} km</div>
+      </div>
+      <div class="st-addr">${s.address}</div>
+      <div class="tags">
+        <span class="tag">${s.connectors}</span>
+        ${s.powerKw > 0 ? `<span class="tag ${s.powerKw >= 40 ? 'fast' : ''}">⚡ ${s.powerKw} kW</span>` : ''}
+      </div>
+      <div class="nav-btns">
+        <a class="nav-btn btn-maps" href="https://maps.google.com/?q=${s.lat},${s.lng}" target="_blank">Google Maps</a>
+        <a class="nav-btn btn-waze" href="https://waze.com/ul?ll=${s.lat},${s.lng}&navigate=yes" target="_blank">Ir con Waze</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function loadStations(force = false) {
+  try {
+    const res = await fetch(`${LIVE_JSON_URL}?t=${force ? Date.now() : Math.floor(Date.now() / 3600000)}`);
+    if (res.ok) {
+      const json = await res.json();
+      allStations = json.stations || [];
+      renderList();
+    }
+  } catch (e) {}
+}
+
+locateUser();
+loadStations(false);
+</script>
+</body>
+</html>
