@@ -289,28 +289,6 @@
       "lng": -73.6022859
     },
     {
-      "id": "osm-4779254121",
-      "name": "Elmar · Colombia",
-      "owner": "Elmar",
-      "operator": "Elmar",
-      "city": "Colombia",
-      "address": "Ver ubicación exacta en mapa",
-      "connectorTypes": [
-        "Tipo 2"
-      ],
-      "connectors": "Tipo 2 (7.4 kW)",
-      "powerKw": 0,
-      "status": "AVAILABLE",
-      "tariff": {
-        "priceKwh": 1350,
-        "currency": "COP",
-        "label": "~$1.350 COP/kWh",
-        "isEstimated": true
-      },
-      "lat": 12.5172351,
-      "lng": -70.0292326
-    },
-    {
       "id": "osm-4801534121",
       "name": "Punto de carga EDS Acapulco (Caldas)",
       "owner": "Empresas Públicas de Medellín E.S.P.",
@@ -551,28 +529,6 @@
       },
       "lat": 2.1708575,
       "lng": -72.1472326
-    },
-    {
-      "id": "osm-6622561167",
-      "name": "Operador Registrado · Colombia",
-      "owner": "Red Pública Electromovilidad CO",
-      "operator": "Operador Registrado",
-      "city": "Colombia",
-      "address": "Ver ubicación exacta en mapa",
-      "connectorTypes": [
-        "Tipo 2"
-      ],
-      "connectors": "Tipo 2 (7.4 kW)",
-      "powerKw": 0,
-      "status": "AVAILABLE",
-      "tariff": {
-        "priceKwh": 1350,
-        "currency": "COP",
-        "label": "~$1.350 COP/kWh",
-        "isEstimated": true
-      },
-      "lat": 12.5641864,
-      "lng": -70.0317349
     },
     {
       "id": "osm-6876702735",
@@ -1022,28 +978,6 @@
       },
       "lat": 9.2800865,
       "lng": -75.4026767
-    },
-    {
-      "id": "osm-9379370491",
-      "name": "Operador Registrado · Colombia",
-      "owner": "Red Pública Electromovilidad CO",
-      "operator": "Operador Registrado",
-      "city": "Colombia",
-      "address": "Ver ubicación exacta en mapa",
-      "connectorTypes": [
-        "Tipo 2"
-      ],
-      "connectors": "Tipo 2 (7.4 kW)",
-      "powerKw": 0,
-      "status": "AVAILABLE",
-      "tariff": {
-        "priceKwh": 1350,
-        "currency": "COP",
-        "label": "~$1.350 COP/kWh",
-        "isEstimated": true
-      },
-      "lat": 12.5331583,
-      "lng": -70.0026815
     },
     {
       "id": "osm-9414815176",
@@ -3449,28 +3383,6 @@
       },
       "lat": 4.6603329,
       "lng": -74.1190539
-    },
-    {
-      "id": "osm-13433412414",
-      "name": "Elmar NV · Colombia",
-      "owner": "Elmar NV",
-      "operator": "Elmar NV",
-      "city": "Colombia",
-      "address": "Ver ubicación exacta en mapa",
-      "connectorTypes": [
-        "Tipo 2"
-      ],
-      "connectors": "Tipo 2 (7.4 kW)",
-      "powerKw": 0,
-      "status": "AVAILABLE",
-      "tariff": {
-        "priceKwh": 1350,
-        "currency": "COP",
-        "label": "~$1.350 COP/kWh",
-        "isEstimated": true
-      },
-      "lat": 12.5459782,
-      "lng": -70.0399774
     },
     {
       "id": "osm-13725808889",
