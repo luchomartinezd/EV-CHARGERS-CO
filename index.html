@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="512x512" href="/EV-CHARGERS-CO/icon.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <title>EV Chargers CO</title>
+  <title>EV Chargers Co</title>
   <style>
     :root {
       --bg: #101114;
@@ -139,7 +139,7 @@
     .bottom-sheet.open { transform: translateY(0); }
     .sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .st-name { font-size: 16.5px; font-weight: 800; line-height: 1.25; }
-    .st-op { font-size: 12px; color: var(--sub); font-weight: 600; margin-top: 3px; }
+    .st-op { font-size: 12px; color: #E5E7EB; font-weight: 600; margin-top: 3px; }
     .close-btn {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -155,7 +155,17 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .st-addr { font-size: 12px; color: var(--sub); margin: 7px 0 10px 0; }
+    .st-addr { font-size: 12px; color: var(--sub); margin: 6px 0 8px 0; }
+    .conn-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #F3F4F6;
+      margin-bottom: 10px;
+    }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
     .tag {
       background: rgba(255, 255, 255, 0.08);
@@ -166,7 +176,7 @@
       color: #E5E7EB;
     }
     .tag.fast { background: rgba(59, 130, 246, 0.22); color: #60A5FA; }
-    .tag.tariff { background: rgba(0, 210, 106, 0.16); color: #00D26A; }
+    .tag.tariff { background: rgba(0, 210, 106, 0.18); color: #00D26A; border: 1px solid rgba(0, 210, 106, 0.3); }
     .ocpi-badge {
       padding: 4px 8px;
       border-radius: 7px;
@@ -212,12 +222,8 @@
     </div>
   </div>
 
-  <div class="filters">
-    <button class="chip active" onclick="setFilter('ALL', this)">Todos</button>
-    <button class="chip" onclick="setFilter('AVAILABLE', this)">🟢 Disponibles</button>
-    <button class="chip" onclick="setFilter('CCS2', this)">⚡ Rápida (CCS2)</button>
-    <button class="chip" onclick="setFilter('TIPO 2', this)">🔌 Tipo 2</button>
-  </div>
+  <!-- Barra de filtros generada dinámicamente según los conectores disponibles -->
+  <div class="filters" id="dynamic-filters"></div>
 </div>
 
 <div id="map"></div>
@@ -227,67 +233,8 @@
 <script>
 const LIVE_JSON_URL = "https://raw.githubusercontent.com/luchomartinezd/EV-CHARGERS-CO/main/stations.json";
 
-const FALLBACK_STATIONS = [
-  {
-    id: "upme-01",
-    name: "C.C. Gran Plaza Soacha",
-    owner: "Enel Colombia S.A. E.S.P.",
-    operator: "Enel X Way",
-    city: "Soacha",
-    address: "Cra. 7 # 32-35, Soacha",
-    connectors: "Tipo 2",
-    powerKw: 22,
-    status: "AVAILABLE",
-    tariff: { priceKwh: 1350, currency: "COP", label: "$1.350 COP/kWh" },
-    lat: 4.5858,
-    lng: -74.2127
-  },
-  {
-    id: "upme-02",
-    name: "C.C. Plaza Claro",
-    owner: "Enel Colombia / Tesla Motors Colombia",
-    operator: "Enel X Way / Tesla",
-    city: "Bogotá D.C.",
-    address: "Cra. 68A # 24B-10, Bogotá",
-    connectors: "CCS2 / Tipo 2",
-    powerKw: 50,
-    status: "AVAILABLE",
-    tariff: { priceKwh: 1890, currency: "COP", label: "$1.890 COP/kWh" },
-    lat: 4.6562,
-    lng: -74.1118
-  },
-  {
-    id: "upme-03",
-    name: "PriceSmart Calle 26 / Av. Boyacá",
-    owner: "Organización Terpel S.A.",
-    operator: "Terpel Voltex",
-    city: "Bogotá D.C.",
-    address: "Av. Calle 26 # 69D-91, Bogotá",
-    connectors: "CCS2 / Tipo 2",
-    powerKw: 60,
-    status: "CHARGING",
-    tariff: { priceKwh: 1890, currency: "COP", label: "$1.890 COP/kWh" },
-    lat: 4.6634,
-    lng: -74.1165
-  },
-  {
-    id: "upme-04",
-    name: "C.C. Andino",
-    owner: "Enel Colombia / Tesla Motors Colombia",
-    operator: "Enel X Way / Tesla",
-    city: "Bogotá D.C.",
-    address: "Cra. 11 # 82-71, Bogotá",
-    connectors: "CCS2 / Tipo 2",
-    powerKw: 50,
-    status: "AVAILABLE",
-    tariff: { priceKwh: 1890, currency: "COP", label: "$1.890 COP/kWh" },
-    lat: 4.6668,
-    lng: -74.0528
-  }
-];
-
 let userCoords = { lat: 4.5975, lng: -74.2255 }; // Ciudad Verde, Soacha
-let allStations = [...FALLBACK_STATIONS];
+let allStations = [];
 let activeFilter = "ALL";
 
 const OCPI_META = {
@@ -300,10 +247,8 @@ const OCPI_META = {
   UNKNOWN: { label: "UNKNOWN · Sin dato", color: "#9CA3AF" }
 };
 
-// OpenStreetMap Estándar (Única capa, 100% libre sin API Key)
-const map = L.map("map", {
-  zoomControl: false
-}).setView([userCoords.lat, userCoords.lng], 12);
+// OpenStreetMap Estándar
+const map = L.map("map", { zoomControl: false }).setView([userCoords.lat, userCoords.lng], 12);
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   subdomains: ["a", "b", "c"],
@@ -323,10 +268,7 @@ let userMarker = L.circleMarker([userCoords.lat, userCoords.lng], {
   fillOpacity: 1
 }).addTo(map);
 
-// Recalcular tamaño del contenedor en Safari iOS tras render inicial
-window.addEventListener("load", () => {
-  setTimeout(() => map.invalidateSize(), 200);
-});
+window.addEventListener("load", () => setTimeout(() => map.invalidateSize(), 200));
 window.addEventListener("resize", () => map.invalidateSize());
 map.on("click", () => closeSheet());
 
@@ -355,10 +297,44 @@ function locateUser() {
   );
 }
 
-function setFilter(filter, btn) {
-  activeFilter = filter;
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
+// Construye dinámicamente los chips de filtro con todos los conectores presentes en stations.json
+function buildDynamicFilters() {
+  const typeCounts = {};
+  allStations.forEach(s => {
+    const types = Array.isArray(s.connectorTypes) && s.connectorTypes.length > 0
+      ? s.connectorTypes
+      : (s.connectors || "").split(/[\/·]/).map(t => t.replace(/\(.*?\)/g, "").replace(/^\d+x\s*/i, "").trim()).filter(Boolean);
+
+    types.forEach(t => {
+      typeCounts[t] = (typeCounts[t] || 0) + 1;
+    });
+  });
+
+  // Ordenar conectores de mayor a menor frecuencia
+  const sortedTypes = Object.entries(typeCounts)
+    .sort((a, b) => b[1] - a[1])
+    .map(entry => entry[0]);
+
+  const chips = [
+    { id: "ALL", label: "Todos" },
+    { id: "AVAILABLE", label: "🟢 Disponibles" },
+    ...sortedTypes.map(t => ({
+      id: `CONN:${t}`,
+      label: `${["CCS2", "CCS1", "CHAdeMO", "GB/T DC", "Tesla NACS"].includes(t) ? "⚡" : "🔌"} ${t} (${typeCounts[t]})`
+    })),
+    { id: "FREE", label: "🆓 Gratuitas" },
+    { id: "SOACHA", label: "📍 Soacha" }
+  ];
+
+  const container = document.getElementById("dynamic-filters");
+  container.innerHTML = chips.map(c => `
+    <button class="chip ${activeFilter === c.id ? "active" : ""}" onclick="setFilter('${c.id}')">${c.label}</button>
+  `).join("");
+}
+
+function setFilter(filterId) {
+  activeFilter = filterId;
+  buildDynamicFilters();
   closeSheet();
   renderMarkers();
 }
@@ -373,22 +349,22 @@ function openSheet(s) {
   const dist = haversineKm(userCoords.lat, userCoords.lng, s.lat, s.lng);
   const sheet = document.getElementById("station-sheet");
   const tariffText = s.tariff?.label || "Consultar tarifa";
-  const ownerText = s.owner || s.operator || "Empresa no especificada";
+  const ownerText = s.owner || s.operator || "Operador Registrado";
 
   sheet.innerHTML = `
     <div class="sheet-top">
       <div>
         <div class="st-name">${s.name}</div>
-        <div class="st-op">🏢 Dueño: ${ownerText}</div>
+        <div class="st-op">🏢 ${ownerText}</div>
       </div>
       <button class="close-btn" onclick="closeSheet()">✕</button>
     </div>
     <div class="st-addr">📍 ${s.address} · ${s.city} (${dist.toFixed(1)} km)</div>
+    <div class="conn-box">🔌 Conectores: ${s.connectors || "Tipo 2 / CCS2"}</div>
     <div class="tags">
       <span class="ocpi-badge ocpi-${st.code}">● ${st.label}</span>
       <span class="tag tariff">💲 ${tariffText}</span>
-      <span class="tag">${s.connectors}</span>
-      ${s.powerKw > 0 ? `<span class="tag ${s.powerKw >= 40 ? 'fast' : ''}">⚡ ${s.powerKw} kW</span>` : ''}
+      ${s.powerKw > 0 ? `<span class="tag ${s.powerKw >= 40 ? 'fast' : ''}">⚡ Máx ${s.powerKw} kW</span>` : ''}
     </div>
     <div class="nav-btns">
       <a class="nav-btn btn-maps" href="https://maps.google.com/?q=${s.lat},${s.lng}" target="_blank">Google Maps</a>
@@ -406,9 +382,13 @@ function closeSheet() {
 function renderMarkers() {
   const filtered = allStations.filter(s => {
     if (activeFilter === "AVAILABLE") return (s.status || "").toUpperCase() === "AVAILABLE";
-    if (activeFilter === "CCS2") return (s.connectors || "").toUpperCase().includes("CCS2") || s.powerKw >= 40;
-    if (activeFilter === "TIPO 2") return (s.connectors || "").toUpperCase().includes("TIPO 2");
+    if (activeFilter === "FREE") return s.tariff?.priceKwh === 0;
     if (activeFilter === "SOACHA") return (s.city || "").toLowerCase().includes("soacha");
+    if (activeFilter.startsWith("CONN:")) {
+      const target = activeFilter.replace("CONN:", "");
+      if (Array.isArray(s.connectorTypes)) return s.connectorTypes.includes(target);
+      return (s.connectors || "").toLowerCase().includes(target.toLowerCase());
+    }
     return true;
   });
 
@@ -433,20 +413,19 @@ function renderMarkers() {
 }
 
 async function loadStations(force = false) {
-  renderMarkers();
   try {
     const res = await fetch(`${LIVE_JSON_URL}?t=${force ? Date.now() : Math.floor(Date.now() / 3600000)}`);
     if (res.ok) {
       const json = await res.json();
       if (Array.isArray(json.stations) && json.stations.length > 0) {
         allStations = json.stations;
+        buildDynamicFilters();
         renderMarkers();
       }
     }
   } catch (e) {}
 }
 
-renderMarkers();
 locateUser();
 loadStations(false);
 </script>
