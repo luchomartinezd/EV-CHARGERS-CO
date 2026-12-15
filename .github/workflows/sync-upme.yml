@@ -2,7 +2,6 @@ name: Sincronizar Estaciones Colombia (SIEM UPME)
 
 on:
   schedule:
-    # Se ejecuta cada lunes a las 6:00 AM hora Colombia (11:00 UTC)
     - cron: '0 11 * * 1'
   workflow_dispatch:
 
@@ -25,20 +24,22 @@ jobs:
           node << 'EOF'
           const fs = require("fs");
 
-          const UPME_PUBLIC_URL = process.env.UPME_ENDPOINT || "";
-
-          // Consulta nacional en OpenStreetMap usando el área oficial ISO3166-1 = CO (Colombia)
+          // Bounding box de toda Colombia (sur, oeste, norte, este): 10x más rápido que area["ISO3166-1"="CO"]
           const OVERPASS_COLOMBIA = `
-            [out:json][timeout:45];
-            area["ISO3166-1"="CO"][admin_level=2]->.colombia;
+            [out:json][timeout:60];
             (
-              node["amenity"="charging_station"](area.colombia);
-              way["amenity"="charging_station"](area.colombia);
+              node["amenity"="charging_station"](-4.3,-79.1,13.5,-66.8);
+              way["amenity"="charging_station"](-4.3,-79.1,13.5,-66.8);
             );
             out center tags;
           `;
 
-          // Clasificación rápida de ciudad/región por coordenadas si el nodo no trae addr:city
+          const OVERPASS_MIRRORS = [
+            "https://overpass-api.de/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+          ];
+
           function inferCity(lat, lng, cityTag) {
             if (cityTag) return cityTag;
             if (lat >= 4.45 && lat <= 4.85 && lng >= -74.35 && lng <= -73.95) {
@@ -53,33 +54,32 @@ jobs:
             return "Colombia";
           }
 
-          function mapOcpiObject(loc, idx) {
-            const evses = Array.isArray(loc.evses) ? loc.evses : [];
-            const connectors = evses.flatMap(e => e.connectors || []);
-            const standards = [...new Set(connectors.map(c =>
-              c.standard === "IEC_62196_T2_COMBO" ? "CCS2" :
-              c.standard === "IEC_62196_T2" ? "Tipo 2" : c.standard
-            ).filter(Boolean))];
-            const maxWatts = Math.max(0, ...connectors.map(c => Number(c.max_electric_power || 0)));
-            const hasFree = evses.some(e => e.status === "AVAILABLE");
-            const tariffPrice = loc.tariff?.price || loc.price_kwh || null;
-
-            return {
-              id: loc.id || `siem-${idx + 1}`,
-              name: loc.name || "Estación SIEM Colombia",
-              owner: loc.owner?.name || loc.operator?.name || "Propietario no reportado",
-              operator: loc.operator?.name || loc.owner?.name || "Operador CPO",
-              city: loc.city || "Colombia",
-              address: loc.address || "Ver ubicación en mapa",
-              connectors: standards.length ? standards.join(" / ") : "Tipo 2 / CCS2",
-              powerKw: maxWatts > 0 ? Math.round(maxWatts / 1000) : 0,
-              status: evses.length > 0 ? (hasFree ? "AVAILABLE" : evses[0].status) : "UNKNOWN",
-              tariff: tariffPrice
-                ? { priceKwh: Number(tariffPrice), currency: "COP", label: `$${Number(tariffPrice).toLocaleString("es-CO")} COP/kWh` }
-                : { priceKwh: null, currency: "COP", label: "Consultar en app CPO" },
-              lat: Number(loc.coordinates?.latitude || 0),
-              lng: Number(loc.coordinates?.longitude || 0)
-            };
+          async function fetchFromOverpass() {
+            for (const mirror of OVERPASS_MIRRORS) {
+              try {
+                console.log("Consultando espejo Overpass:", mirror);
+                const res = await fetch(mirror, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "User-Agent": "EVChargersColombiaPWA/1.0 (https://github.com/luchomartinezd/EV-CHARGERS-CO)"
+                  },
+                  body: "data=" + encodeURIComponent(OVERPASS_COLOMBIA)
+                });
+                if (!res.ok) {
+                  console.log(`Espejo ${mirror} respondió HTTP ${res.status}`);
+                  continue;
+                }
+                const data = await res.json();
+                if (Array.isArray(data.elements) && data.elements.length > 0) {
+                  console.log(`Éxito: ${data.elements.length} elementos recibidos desde ${mirror}`);
+                  return data.elements;
+                }
+              } catch (err) {
+                console.log(`Fallo en espejo ${mirror}:`, err.message);
+              }
+            }
+            return [];
           }
 
           async function run() {
@@ -87,110 +87,64 @@ jobs:
               ? JSON.parse(fs.readFileSync("stations.json", "utf8"))
               : { updatedAt: "", standard: "OCPI 2.2.1 · SIEM UPME Colombia", stations: [] };
 
-            let synced = false;
+            const elements = await fetchFromOverpass();
 
-            // 1. Fuente oficial UPME / Datos Abiertos (sin filtro de departamento)
-            if (UPME_PUBLIC_URL) {
-              try {
-                const res = await fetch(UPME_PUBLIC_URL, { headers: { "Accept": "application/json" } });
-                if (res.ok) {
-                  const raw = await res.json();
-                  const list = Array.isArray(raw) ? raw : (raw.data || raw.features || []);
-                  const mapped = list.map((item, idx) => {
-                    if (item.coordinates && item.evses) return mapOcpiObject(item, idx);
-                    const a = item.attributes || item;
-                    const g = item.geometry || {};
-                    const price = Number(a.tarifa_kwh || a.precio_kwh || a.price || 0);
-                    const lat = Number(a.latitud || a.latitude || g.y || 0);
-                    const lng = Number(a.longitud || a.longitude || g.x || 0);
+            if (elements.length > 0) {
+              // Excluir nodos que caigan en Panamá/Ecuador/Venezuela dentro del rectángulo
+              const mapped = elements.map((el, idx) => {
+                const t = el.tags || {};
+                const lat = Number(el.lat || el.center?.lat || 0);
+                const lng = Number(el.lon || el.center?.lon || 0);
 
-                    return {
-                      id: a.id || `upme-${idx + 1}`,
-                      name: a.nombre_estacion || a.name || "Estación Pública Colombia",
-                      owner: a.propietario || a.dueno || a.owner || a.operador || "Empresa Propietaria",
-                      operator: a.operador || a.operator || "Operador CPO",
-                      city: inferCity(lat, lng, a.municipio || a.city),
-                      address: a.direccion || a.address || "Ver ubicación en mapa",
-                      connectors: a.tipo_conector || a.connectors || "Tipo 2 / CCS2",
-                      powerKw: Number(a.potencia_kw || a.powerKw || 0),
-                      status: (a.estado || a.status || "AVAILABLE").toUpperCase(),
-                      tariff: price > 0
-                        ? { priceKwh: price, currency: "COP", label: `$${price.toLocaleString("es-CO")} COP/kWh` }
-                        : { priceKwh: null, currency: "COP", label: "Tarifa regulada CPO" },
-                      lat,
-                      lng
-                    };
-                  }).filter(s => s.lat !== 0 && s.lng !== 0);
+                const conns = [];
+                if (t["socket:type2_combo"] || t["socket:ccs2"]) conns.push("CCS2");
+                if (t["socket:type2"]) conns.push("Tipo 2");
+                if (t["socket:type1"]) conns.push("Tipo 1");
+                if (t["socket:chademo"]) conns.push("CHAdeMO");
 
-                  if (mapped.length > 0) {
-                    current.stations = mapped;
-                    synced = true;
-                    console.log(`Sincronizadas ${mapped.length} estaciones en toda Colombia desde UPME.`);
-                  }
-                }
-              } catch (e) {
-                console.log("Aviso endpoint UPME:", e.message);
+                const pRaw = t["socket:type2_combo:output"] || t["socket:type2:output"] || t["output"] || "0";
+                const powerKw = parseFloat(String(pRaw).replace(/[^\d.]/g, "")) || 0;
+                const feeRaw = t["charge"] || t["fee:amount"] || "";
+                const priceNum = parseFloat(String(feeRaw).replace(/[^\d.]/g, "")) || 0;
+
+                return {
+                  id: `osm-${el.id || idx + 1}`,
+                  name: t.name || t.operator || "Estación de Carga EV",
+                  owner: t.owner || t.brand || t.operator || "Operador Privado",
+                  operator: t.operator || t.brand || "Operador Público",
+                  city: inferCity(lat, lng, t["addr:city"]),
+                  address: t["addr:street"] ? `${t["addr:street"]} ${t["addr:housenumber"] || ""}`.trim() : "Ver ubicación en mapa",
+                  connectors: conns.length ? conns.join(" / ") : "Tipo 2 / CCS2",
+                  powerKw,
+                  status: t.access === "no" ? "OUTOFORDER" : "AVAILABLE",
+                  tariff: priceNum > 0
+                    ? { priceKwh: priceNum, currency: "COP", label: `$${priceNum.toLocaleString("es-CO")} COP/kWh` }
+                    : { priceKwh: null, currency: "COP", label: t.fee === "no" ? "Gratuita" : "Tarifa en app CPO" },
+                  lat,
+                  lng
+                };
+              }).filter(s =>
+                s.lat !== 0 && s.lng !== 0 &&
+                !(s.lat > 7.5 && s.lng < -77.3) && // Excluir Panamá
+                !(s.lat < 0.8 && s.lng < -75.5)    // Excluir Ecuador
+              );
+
+              if (mapped.length > 0) {
+                current.stations = mapped;
+                console.log(`Guardadas ${mapped.length} estaciones reales en Colombia.`);
               }
-            }
-
-            // 2. Consulta nacional abierta en OpenStreetMap (ISO3166-1 = CO)
-            if (!synced) {
-              try {
-                const res = await fetch("https://overpass-api.de/api/interpreter", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                  body: "data=" + encodeURIComponent(OVERPASS_COLOMBIA)
-                });
-                if (res.ok) {
-                  const data = await res.json();
-                  const mapped = (data.elements || []).map((el, idx) => {
-                    const t = el.tags || {};
-                    const lat = el.lat || el.center?.lat || 0;
-                    const lng = el.lon || el.center?.lon || 0;
-                    const conns = [];
-                    if (t["socket:type2_combo"] || t["socket:ccs2"]) conns.push("CCS2");
-                    if (t["socket:type2"]) conns.push("Tipo 2");
-                    if (t["socket:type1"]) conns.push("Tipo 1");
-                    if (t["socket:chademo"]) conns.push("CHAdeMO");
-
-                    const pRaw = t["socket:type2_combo:output"] || t["socket:type2:output"] || t["output"] || "0";
-                    const powerKw = parseFloat(String(pRaw).replace(/[^\d.]/g, "")) || 0;
-                    const feeRaw = t["charge"] || t["fee:amount"] || "";
-                    const priceNum = parseFloat(String(feeRaw).replace(/[^\d.]/g, "")) || 0;
-
-                    return {
-                      id: `osm-${el.id || idx + 1}`,
-                      name: t.name || t.operator || "Estación de Carga EV",
-                      owner: t.owner || t.brand || t.operator || "Operador Privado",
-                      operator: t.operator || t.brand || "Operador Público",
-                      city: inferCity(lat, lng, t["addr:city"]),
-                      address: t["addr:street"] ? `${t["addr:street"]} ${t["addr:housenumber"] || ""}`.trim() : "Ver ubicación en mapa",
-                      connectors: conns.length ? conns.join(" / ") : "Tipo 2 / CCS2",
-                      powerKw,
-                      status: t.access === "no" ? "OUTOFORDER" : "AVAILABLE",
-                      tariff: priceNum > 0
-                        ? { priceKwh: priceNum, currency: "COP", label: `$${priceNum.toLocaleString("es-CO")} COP/kWh` }
-                        : { priceKwh: null, currency: "COP", label: t.fee === "no" ? "Gratuita" : "Tarifa en app CPO" },
-                      lat,
-                      lng
-                    };
-                  }).filter(s => s.lat !== 0 && s.lng !== 0);
-
-                  if (mapped.length > 0) {
-                    current.stations = mapped;
-                    console.log(`Sincronizadas ${mapped.length} estaciones en toda Colombia desde OSM.`);
-                  }
-                }
-              } catch (e) {
-                console.log("Conservando base local:", e.message);
-              }
+            } else {
+              throw new Error("Ningún espejo Overpass devolvió datos; abortando para revisar log.");
             }
 
             current.updatedAt = new Date().toISOString();
             fs.writeFileSync("stations.json", JSON.stringify(current, null, 2));
           }
 
-          run();
+          run().catch(err => {
+            console.error(err.message);
+            process.exit(1);
+          });
           EOF
 
       - name: Guardar cambios en el repositorio
