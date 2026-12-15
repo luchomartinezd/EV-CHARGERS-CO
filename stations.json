@@ -1,114 +1,3246 @@
 {
-  "updatedAt": "2026-12-15T04:52:58.705Z",
+  "updatedAt": "2026-12-15T04:58:37.037Z",
   "standard": "OCPI 2.2.1 · SIEM UPME",
   "stations": [
     {
-      "id": "upme-01",
-      "name": "C.C. Gran Plaza Soacha",
-      "owner": "Enel Colombia S.A. E.S.P.",
-      "operator": "Enel X Way",
-      "city": "Soacha",
-      "address": "Cra. 7 # 32-35, Soacha",
+      "id": "osm-1425506843",
+      "name": "parqueadero",
+      "owner": "parqueadero",
+      "operator": "parqueadero",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.4339497,
+      "lng": -75.1761094
+    },
+    {
+      "id": "osm-1425506845",
+      "name": "parqueadero",
+      "owner": "parqueadero",
+      "operator": "parqueadero",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.4345063,
+      "lng": -75.1742773
+    },
+    {
+      "id": "osm-1432332118",
+      "name": "Voltex Altoque Terpel La Báscula",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.8737206,
+      "lng": -74.1438069
+    },
+    {
+      "id": "osm-3811577575",
+      "name": "Punto de carga Primax Nutibara",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2479558,
+      "lng": -75.5981622
+    },
+    {
+      "id": "osm-4183850706",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 8.4945515,
+      "lng": -73.6389734
+    },
+    {
+      "id": "osm-4198874895",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 10.1715442,
+      "lng": -73.1366164
+    },
+    {
+      "id": "osm-4228100589",
+      "name": "Compañia de Puertos Asociados COMPAS S.A.",
+      "owner": "Compañia de Puertos Asociados COMPAS S.A.",
+      "operator": "Compañia de Puertos Asociados COMPAS S.A.",
+      "city": "Cartagena",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 10.396103,
+      "lng": -75.5233343
+    },
+    {
+      "id": "osm-4269724992",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 10.3993383,
+      "lng": -71.4684266
+    },
+    {
+      "id": "osm-4428330890",
+      "name": "extractora PDA",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 1.2509477,
+      "lng": -78.741805
+    },
+    {
+      "id": "osm-4503244793",
+      "name": "Pedropaulo",
+      "owner": "Pedropaulo",
+      "operator": "Pedropaulo",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": -2.8616839,
+      "lng": -67.769798
+    },
+    {
+      "id": "osm-4503280690",
+      "name": "Equador",
+      "owner": "Equador",
+      "operator": "Equador",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": -2.8605419,
+      "lng": -67.7703995
+    },
+    {
+      "id": "osm-4698352896",
+      "name": "Megamovimientos",
+      "owner": "Megamovimientos",
+      "operator": "Megamovimientos",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 10.3487713,
+      "lng": -75.4429278
+    },
+    {
+      "id": "osm-4708823689",
+      "name": "GEOAMBIENTAL S.A  AT-08",
+      "owner": "GEOAMBIENTAL S.A  AT-08",
+      "operator": "GEOAMBIENTAL S.A  AT-08",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 8.2208319,
+      "lng": -73.6022859
+    },
+    {
+      "id": "osm-4779254121",
+      "name": "Elmar",
+      "owner": "Elmar",
+      "operator": "Elmar",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 12.5172351,
+      "lng": -70.0292326
+    },
+    {
+      "id": "osm-4801534121",
+      "name": "Punto de carga EDS Acapulco (Caldas)",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.0036485,
+      "lng": -75.8588404
+    },
+    {
+      "id": "osm-4919717422",
+      "name": "Terpel",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.8618319,
+      "lng": -73.7676234
+    },
+    {
+      "id": "osm-5188775821",
+      "name": "Isagen",
+      "owner": "Isagen",
+      "operator": "Isagen",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2133021,
+      "lng": -75.5595502
+    },
+    {
+      "id": "osm-5223516622",
+      "name": "hotel las olas",
+      "owner": "hotel las olas",
+      "operator": "hotel las olas",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 10.3437219,
+      "lng": -75.4870299
+    },
+    {
+      "id": "osm-5607919121",
+      "name": "crucero de candelaria",
+      "owner": "crucero de candelaria",
+      "operator": "crucero de candelaria",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.3947443,
+      "lng": -76.3529871
+    },
+    {
+      "id": "osm-5735256504",
+      "name": "Punto de carga Unicentro Cali",
+      "owner": "Energicar",
+      "operator": "Energicar",
+      "city": "Cali",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.3734571,
+      "lng": -76.5405095
+    },
+    {
+      "id": "osm-5869758585",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7919288,
+      "lng": -75.7359131
+    },
+    {
+      "id": "osm-6326550385",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 2.8904877,
+      "lng": -73.2176759
+    },
+    {
+      "id": "osm-6400658176",
+      "name": "Punto de carga Ecoestación ESSA - EDS San Rafel Petrobras",
+      "owner": "EPM",
+      "operator": "ESSA",
+      "city": "Bucaramanga",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 7.1166407,
+      "lng": -73.120127
+    },
+    {
+      "id": "osm-6409892986",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.7898289,
+      "lng": -71.4240266
+    },
+    {
+      "id": "osm-6422112485",
+      "name": "puerto de embarque fluvial",
+      "owner": "puerto de embarque fluvial",
+      "operator": "puerto de embarque fluvial",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 2.1708575,
+      "lng": -72.1472326
+    },
+    {
+      "id": "osm-6622561167",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 12.5641864,
+      "lng": -70.0317349
+    },
+    {
+      "id": "osm-6876702735",
+      "name": "EDS Terpel - Cruz Roja",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 1",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6739285,
+      "lng": -74.0883747
+    },
+    {
+      "id": "osm-6876710563",
+      "name": "Estación de carga de Unicentro",
+      "owner": "EVX",
+      "operator": "Codensa",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / Tipo 1 / CHAdeMO",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 4.7026605,
+      "lng": -74.0421981
+    },
+    {
+      "id": "osm-6876729187",
+      "name": "Autogermana 128",
+      "owner": "Autogermana",
+      "operator": "Autogermana",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 1",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 4.7041608,
+      "lng": -74.0291324
+    },
+    {
+      "id": "osm-6876751154",
+      "name": "Estación de carga El Retiro",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / Tipo 1",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 4.6659334,
+      "lng": -74.0541601
+    },
+    {
+      "id": "osm-6876751240",
+      "name": "Estación de carga Aparcar 114",
+      "owner": "Codensa",
+      "operator": "Codensa",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
       "connectors": "Tipo 2",
-      "powerKw": 22,
+      "powerKw": 0,
       "status": "AVAILABLE",
       "tariff": {
-        "priceKwh": 1350,
+        "priceKwh": null,
         "currency": "COP",
-        "label": "$1.350 COP/kWh"
+        "label": "Tarifa en app CPO"
       },
-      "lat": 4.5858,
-      "lng": -74.2127
+      "lat": 4.6972245,
+      "lng": -74.0497546
     },
     {
-      "id": "upme-02",
-      "name": "C.C. Plaza Claro",
-      "owner": "Enel Colombia / Tesla Motors Colombia",
-      "operator": "Enel X Way / Tesla",
+      "id": "osm-6876755454",
+      "name": "Punto de carga Aparcar Calle 77",
+      "owner": "Voltop",
+      "operator": "Codensa",
       "city": "Bogotá D.C.",
-      "address": "Cra. 68A # 24B-10, Bogotá",
-      "connectors": "CCS2 / Tipo 2",
-      "powerKw": 50,
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 0,
       "status": "AVAILABLE",
       "tariff": {
-        "priceKwh": 1890,
+        "priceKwh": null,
         "currency": "COP",
-        "label": "$1.890 COP/kWh"
+        "label": "Tarifa en app CPO"
       },
-      "lat": 4.6562,
-      "lng": -74.1118
+      "lat": 4.664195,
+      "lng": -74.0596073
     },
     {
-      "id": "upme-03",
-      "name": "PriceSmart Calle 26 / Av. Boyacá",
-      "owner": "Organización Terpel S.A.",
-      "operator": "Terpel Voltex",
+      "id": "osm-6876762284",
+      "name": "Codensa",
+      "owner": "Codensa",
+      "operator": "Codensa",
       "city": "Bogotá D.C.",
-      "address": "Av. Calle 26 # 69D-91, Bogotá",
-      "connectors": "CCS2 / Tipo 2",
-      "powerKw": 60,
-      "status": "CHARGING",
-      "tariff": {
-        "priceKwh": 1890,
-        "currency": "COP",
-        "label": "$1.890 COP/kWh"
-      },
-      "lat": 4.6634,
-      "lng": -74.1165
-    },
-    {
-      "id": "upme-04",
-      "name": "C.C. Andino",
-      "owner": "Enel Colombia / Tesla Motors Colombia",
-      "operator": "Enel X Way / Tesla",
-      "city": "Bogotá D.C.",
-      "address": "Cra. 11 # 82-71, Bogotá",
-      "connectors": "CCS2 / Tipo 2",
-      "powerKw": 50,
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
       "status": "AVAILABLE",
       "tariff": {
-        "priceKwh": 1890,
+        "priceKwh": null,
         "currency": "COP",
-        "label": "$1.890 COP/kWh"
+        "label": "Tarifa en app CPO"
       },
-      "lat": 4.6668,
-      "lng": -74.0528
+      "lat": 4.6676296,
+      "lng": -74.0969481
     },
     {
-      "id": "upme-05",
-      "name": "EDS Terpel Voltex Autopista Sur",
-      "owner": "Organización Terpel S.A.",
-      "operator": "Terpel Voltex",
+      "id": "osm-6876765986",
+      "name": "Estación de carga Tercer Milenio",
+      "owner": "Codensa",
+      "operator": "Codensa",
       "city": "Bogotá D.C.",
-      "address": "Autopista Sur # 62-40, Bogotá",
-      "connectors": "CCS2 / Tipo 2",
-      "powerKw": 50,
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
       "status": "AVAILABLE",
       "tariff": {
-        "priceKwh": 1890,
+        "priceKwh": null,
         "currency": "COP",
-        "label": "$1.890 COP/kWh"
+        "label": "Tarifa en app CPO"
       },
-      "lat": 4.5968,
-      "lng": -74.1565
+      "lat": 4.5962124,
+      "lng": -74.0827122
     },
     {
-      "id": "upme-06",
-      "name": "C.C. Multiplaza",
-      "owner": "Enel Colombia S.A. E.S.P.",
-      "operator": "Enel X Way",
+      "id": "osm-6876777150",
+      "name": "Estación de carga Centro Internacional",
+      "owner": "Hotel Tequendama",
+      "operator": "Hotel Tequendama",
       "city": "Bogotá D.C.",
-      "address": "Calle 19A # 72-57, Bogotá",
-      "connectors": "CCS2 / Tipo 2",
-      "powerKw": 50,
-      "status": "INOPERATIVE",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
       "tariff": {
-        "priceKwh": 1890,
+        "priceKwh": null,
         "currency": "COP",
-        "label": "$1.890 COP/kWh"
+        "label": "Gratuita"
       },
-      "lat": 4.6524,
-      "lng": -74.1265
+      "lat": 4.613668,
+      "lng": -74.0709682
+    },
+    {
+      "id": "osm-6876783132",
+      "name": "Estación de carga Uniandes - Santo Domingo",
+      "owner": "Universiad de Los Andes",
+      "operator": "Universiad de Los Andes",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6044764,
+      "lng": -74.0656976
+    },
+    {
+      "id": "osm-6876784306",
+      "name": "Estación de carga Carulla 102",
+      "owner": "Car-B",
+      "operator": "Car-B",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 1",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6873009,
+      "lng": -74.0511265
+    },
+    {
+      "id": "osm-6900649800",
+      "name": "Ministerio de Minas y Energía",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / Tipo 1",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6467369,
+      "lng": -74.0955052
+    },
+    {
+      "id": "osm-7123129887",
+      "name": "Familia sosa Ferreira",
+      "owner": "Familia sosa Ferreira",
+      "operator": "Familia sosa Ferreira",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.2528671,
+      "lng": -74.9170808
+    },
+    {
+      "id": "osm-7142533362",
+      "name": "Punto de carga Parque del Café",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5416075,
+      "lng": -75.771321
+    },
+    {
+      "id": "osm-8197570718",
+      "name": "IDEMA",
+      "owner": "IDEMA",
+      "operator": "IDEMA",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 8.1629255,
+      "lng": -76.0597441
+    },
+    {
+      "id": "osm-8432179717",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 1.0574094,
+      "lng": -78.992658
+    },
+    {
+      "id": "osm-9014326117",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 10.687515,
+      "lng": -74.7476826
+    },
+    {
+      "id": "osm-9288466215",
+      "name": "Voltex Chusacá",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Soacha",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CHAdeMO",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5502777,
+      "lng": -74.2408513
+    },
+    {
+      "id": "osm-9288524337",
+      "name": "Punto de carga Voltex Autopista Norte",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CHAdeMO",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.788985,
+      "lng": -74.195471
+    },
+    {
+      "id": "osm-9291976131",
+      "name": "Punto de carga Doil Gas",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 9.2800865,
+      "lng": -75.4026767
+    },
+    {
+      "id": "osm-9379370491",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 12.5331583,
+      "lng": -70.0026815
+    },
+    {
+      "id": "osm-9414815176",
+      "name": "Estación de carga Voltex EDS La Juana",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7311372,
+      "lng": -74.0243184
+    },
+    {
+      "id": "osm-9499336071",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7930094,
+      "lng": -75.6895499
+    },
+    {
+      "id": "osm-9562476928",
+      "name": "Punto de carga Voltex  EDS El Recreo",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.9933336,
+      "lng": -76.2332229
+    },
+    {
+      "id": "osm-9677034304",
+      "name": "Voltex El Sol Altoque Sbarro",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.8456146,
+      "lng": -74.0314863
+    },
+    {
+      "id": "osm-9889664652",
+      "name": "Punto de carga Voltex Melgar",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.2527903,
+      "lng": -74.6099104
+    },
+    {
+      "id": "osm-9902522850",
+      "name": "Punto de carga Voltex El Encierro (Medellín)",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2246036,
+      "lng": -75.5689967
+    },
+    {
+      "id": "osm-9918156574",
+      "name": "Punto de carga Voltex Ancón Sur",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.1391467,
+      "lng": -75.6324296
+    },
+    {
+      "id": "osm-9956803544",
+      "name": "Punto de carga Voltex Río Córdoba",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 11.0271613,
+      "lng": -74.206247
+    },
+    {
+      "id": "osm-9962307528",
+      "name": "Punto de carga Voltex Montecristo",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.5763827,
+      "lng": -74.6229167
+    },
+    {
+      "id": "osm-10007796363",
+      "name": "Ecoestación Tres Esquinas",
+      "owner": "EPM",
+      "operator": "Empresa de Energía del Quindío",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5188674,
+      "lng": -75.6892903
+    },
+    {
+      "id": "osm-10047349917",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.6033194,
+      "lng": -76.4815466
+    },
+    {
+      "id": "osm-10069022269",
+      "name": "Punto de carga Voltex EDS Garota",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.3024139,
+      "lng": -75.4571231
+    },
+    {
+      "id": "osm-10112713052",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.011005,
+      "lng": -76.2231794
+    },
+    {
+      "id": "osm-10692021906",
+      "name": "Carga para vehículos Electricos",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 2.4520753,
+      "lng": -76.6071987
+    },
+    {
+      "id": "osm-10697442797",
+      "name": "Estacion de gasolina",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2605317,
+      "lng": -75.5781242
+    },
+    {
+      "id": "osm-10782549305",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Cali",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.4531058,
+      "lng": -76.5317658
+    },
+    {
+      "id": "osm-11034495218",
+      "name": "Punto de carga Tambo El Privilegio (Risaralda)",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.8557347,
+      "lng": -75.6367228
+    },
+    {
+      "id": "osm-11371338669",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.620202,
+      "lng": -74.0815754
+    },
+    {
+      "id": "osm-11371341369",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6195983,
+      "lng": -74.0807165
+    },
+    {
+      "id": "osm-11371343170",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6177741,
+      "lng": -74.0793336
+    },
+    {
+      "id": "osm-11898838069",
+      "name": "Me quede Barado 7 mayo 2024",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 11.1734289,
+      "lng": -73.7988582
+    },
+    {
+      "id": "osm-12116274742",
+      "name": "Punto de carga Voltex Altoque Cogua",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CHAdeMO",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.0689782,
+      "lng": -73.9438727
+    },
+    {
+      "id": "osm-12116283928",
+      "name": "Punto de carga Voltex Santana",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CHAdeMO",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.052615,
+      "lng": -73.4857246
+    },
+    {
+      "id": "osm-12116340724",
+      "name": "Punto de carga Voltex Spinelis",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CHAdeMO",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.491021,
+      "lng": -73.4024718
+    },
+    {
+      "id": "osm-12116350406",
+      "name": "Punto de carga Voltex Piedecuesta",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CHAdeMO",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.9980135,
+      "lng": -73.0521321
+    },
+    {
+      "id": "osm-12452877366",
+      "name": "Punto de carga Voltex Molinos II (Flandes)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.2550129,
+      "lng": -74.8470519
+    },
+    {
+      "id": "osm-12587816248",
+      "name": "Carga para vehículos Electricos",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 2.4520899,
+      "lng": -76.6071614
+    },
+    {
+      "id": "osm-12780228156",
+      "name": "Punto de Recarga Restaurante Caracas Meat",
+      "owner": "Swing Energy",
+      "operator": "Swing Energy",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.5022232,
+      "lng": -66.8507495
+    },
+    {
+      "id": "osm-12780228157",
+      "name": "Punto de Recarga Estación de Servicio PDV La Ciudadela",
+      "owner": "Swing Energy",
+      "operator": "Swing Energy",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.4500039,
+      "lng": -66.8756648
+    },
+    {
+      "id": "osm-12781059660",
+      "name": "Punto de Recarga Universidad Católica Andrés Bello",
+      "owner": "Swing Energy",
+      "operator": "Swing Energy",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.4645985,
+      "lng": -66.9779252
+    },
+    {
+      "id": "osm-12785082977",
+      "name": "Punto de Recarga Barako Restaurant",
+      "owner": "Vencharger",
+      "operator": "Vencharger",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.5022091,
+      "lng": -66.850495
+    },
+    {
+      "id": "osm-12785162844",
+      "name": "Punto de Recarga Estacionamiento del Centro Médico",
+      "owner": "Vencharger",
+      "operator": "Vencharger",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.5117704,
+      "lng": -66.8963769
+    },
+    {
+      "id": "osm-12785162845",
+      "name": "Punto de Recarga Centro Comercial Santa Fe",
+      "owner": "Vencharger",
+      "operator": "Vencharger",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.4670127,
+      "lng": -66.8709683
+    },
+    {
+      "id": "osm-12785195316",
+      "name": "Punto de Recarga Estacionamiento del CCCT",
+      "owner": "Vencharger",
+      "operator": "Vencharger",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.4861774,
+      "lng": -66.8543715
+    },
+    {
+      "id": "osm-12785195317",
+      "name": "Punto de Recarga Estacionamiento del CCCT",
+      "owner": "Vencharger",
+      "operator": "Vencharger",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2",
+      "powerKw": 7.4,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.4862163,
+      "lng": -66.8543722
+    },
+    {
+      "id": "osm-13009390806",
+      "name": "Punto de carga Voltex La Mesa",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6344699,
+      "lng": -74.4498684
+    },
+    {
+      "id": "osm-13009399238",
+      "name": "Punto de carga Compensar Lagosol (Girardot)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.2242205,
+      "lng": -74.6973072
+    },
+    {
+      "id": "osm-13009406831",
+      "name": "Voltex Las Vegas",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5806448,
+      "lng": -74.1548099
+    },
+    {
+      "id": "osm-13009418551",
+      "name": "Punto de carga Voltex Avenida Boyacá",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6944168,
+      "lng": -74.0908722
+    },
+    {
+      "id": "osm-13009441841",
+      "name": "Punto de carga Voltex La Metro Dual (Calarcá)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5065061,
+      "lng": -75.6556115
+    },
+    {
+      "id": "osm-13009449028",
+      "name": "Punto de carga EDS Terpel Molinos II (Flandes)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.2545802,
+      "lng": -74.8361207
+    },
+    {
+      "id": "osm-13009456155",
+      "name": "Punto de carga El Triángulo Energy C. C. Unicentro (Villavicencio)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.141634,
+      "lng": -73.6339701
+    },
+    {
+      "id": "osm-13009470546",
+      "name": "Punto de carga Voltex Autopista Norte",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.3012044,
+      "lng": -75.5643331
+    },
+    {
+      "id": "osm-13009483977",
+      "name": "Punto de carga Voltex Popalito",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.4702501,
+      "lng": -75.2880723
+    },
+    {
+      "id": "osm-13009490527",
+      "name": "Punto de carga Voltex Las Palmas (Aguachica)",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 8.2531203,
+      "lng": -73.603548
+    },
+    {
+      "id": "osm-13009505862",
+      "name": "Punto de carga Voltex Fátima Buenavista La Apartada",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 8.1358885,
+      "lng": -75.4125642
+    },
+    {
+      "id": "osm-13009509697",
+      "name": "Punto de carga Voltex Pie del Cerro",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Cartagena",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 10.4215536,
+      "lng": -75.5414253
+    },
+    {
+      "id": "osm-13009522234",
+      "name": "Punto de carga CCO Concesión La Pintada",
+      "owner": "Celsia",
+      "operator": "Celsia",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.802665,
+      "lng": -75.6719932
+    },
+    {
+      "id": "osm-13009525473",
+      "name": "Punto de carga Voltex Montecarmelo",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 11.0102696,
+      "lng": -74.9109402
+    },
+    {
+      "id": "osm-13009555873",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.469862,
+      "lng": -75.753745
+    },
+    {
+      "id": "osm-13009627581",
+      "name": "Punto de carga Mercacentro No. 10",
+      "owner": "Celsia",
+      "operator": "Celsia",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.4157339,
+      "lng": -75.1764007
+    },
+    {
+      "id": "osm-13009631797",
+      "name": "Punto de carga Localiza Sabaneta",
+      "owner": "Celsia",
+      "operator": "Celsia",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.1565754,
+      "lng": -75.612199
+    },
+    {
+      "id": "osm-13009647107",
+      "name": "Punto de carga Subestación El Papayo",
+      "owner": "Celsia",
+      "operator": "Celsia",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.428589,
+      "lng": -75.2054158
+    },
+    {
+      "id": "osm-13009660822",
+      "name": "Punto de carga CHEC Ecoestación CDA Caldas",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.0593029,
+      "lng": -75.483464
+    },
+    {
+      "id": "osm-13009665841",
+      "name": "Punto de carga Terminal Tuluá",
+      "owner": "Celsia",
+      "operator": "Celsia",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.098639,
+      "lng": -76.1779981
+    },
+    {
+      "id": "osm-13009670207",
+      "name": "Punto de carga Restaurante Doña Rosa (La Pintada)",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.7414966,
+      "lng": -75.606838
+    },
+    {
+      "id": "osm-13009673810",
+      "name": "Punto de carga Enel Olímpica Chicó Reservado Calle 97 con 11",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.680816,
+      "lng": -74.0449746
+    },
+    {
+      "id": "osm-13009676655",
+      "name": "Punto de carga Carulla La Alhambra",
+      "owner": "EVX",
+      "operator": "EVX",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6989313,
+      "lng": -74.0576278
+    },
+    {
+      "id": "osm-13009696528",
+      "name": "Punto de carga Clínica Nicolás de Federmán",
+      "owner": "EVX",
+      "operator": "EVX",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6493972,
+      "lng": -74.0826187
+    },
+    {
+      "id": "osm-13009697994",
+      "name": "Punto de carga Éxito de Modelia",
+      "owner": "EVX",
+      "operator": "EVX",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6653087,
+      "lng": -74.1202235
+    },
+    {
+      "id": "osm-13009700956",
+      "name": "Punto de carga San Andresito Carrera 38",
+      "owner": "EVX",
+      "operator": "EVX",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6147642,
+      "lng": -74.1026477
+    },
+    {
+      "id": "osm-13009702030",
+      "name": "Punto de carga Terminal de Transportes Salitre",
+      "owner": "EVX",
+      "operator": "EVX",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6538763,
+      "lng": -74.1155898
+    },
+    {
+      "id": "osm-13009802968",
+      "name": "Punto de carga EDEQ Tambo La Manuela",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.050202,
+      "lng": -75.5661451
+    },
+    {
+      "id": "osm-13009851284",
+      "name": "Punto de carga Chevrolet Llano Grande (Villavicencio)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.1154316,
+      "lng": -73.6343727
+    },
+    {
+      "id": "osm-13009864968",
+      "name": "Punto de carga CHEC Ecoestación Mall Plaza",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.0658656,
+      "lng": -75.4904234
+    },
+    {
+      "id": "osm-13009874499",
+      "name": "Punto de carga Chevrolet Autopacífico Norte (Cali)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Cali",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.4711814,
+      "lng": -76.5204017
+    },
+    {
+      "id": "osm-13009881296",
+      "name": "Punto de carga Autolitoral Miramar Chevrolet",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Barranquilla",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 11.0064878,
+      "lng": -74.8412442
+    },
+    {
+      "id": "osm-13009908337",
+      "name": "Punto de carga Chevrolet Autogrande",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5946734,
+      "lng": -74.1467671
+    },
+    {
+      "id": "osm-13009929876",
+      "name": "Punto de carga Chevrolet Ayurá Las Vegas",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.1833561,
+      "lng": -75.5855188
+    },
+    {
+      "id": "osm-13009943281",
+      "name": "Punto de carga Centro Comercial Sorpresas",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7212465,
+      "lng": -74.0461238
+    },
+    {
+      "id": "osm-13009950605",
+      "name": "Punto de carga Voltex INTEXZONA (Cota)",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7516985,
+      "lng": -74.1605568
+    },
+    {
+      "id": "osm-13009954348",
+      "name": "Punto de carga Chevrolet Autolarte Sur",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.1875891,
+      "lng": -75.5859989
+    },
+    {
+      "id": "osm-13009954415",
+      "name": "Punto de carga Exposiciones EDS Colibrí",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2379526,
+      "lng": -75.575598
+    },
+    {
+      "id": "osm-13009955750",
+      "name": "Punto de carga CDA Los Álamos",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2631088,
+      "lng": -75.5667774
+    },
+    {
+      "id": "osm-13009958098",
+      "name": "Punto de carga Primax Acopio (Yumbo)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Cali",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.5081253,
+      "lng": -76.5206641
+    },
+    {
+      "id": "osm-13009958897",
+      "name": "Punto de carga Chevrolet Campesa (Bucaramanga)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bucaramanga",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 7.1113249,
+      "lng": -73.1147261
+    },
+    {
+      "id": "osm-13009960493",
+      "name": "Punto de carga Celsia Yumbo",
+      "owner": "Celsia",
+      "operator": "Celsia",
+      "city": "Cali",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.5209127,
+      "lng": -76.4994136
+    },
+    {
+      "id": "osm-13009960814",
+      "name": "Punto de carga Texaco Combuscol Aeropuerto José María Córdova",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.1794985,
+      "lng": -75.4421272
+    },
+    {
+      "id": "osm-13009961999",
+      "name": "Punto de carga Fundación Santafé",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6957757,
+      "lng": -74.0330609
+    },
+    {
+      "id": "osm-13009962720",
+      "name": "Punto de carga Chevrolet San Jorge Carrera 30",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5986903,
+      "lng": -74.1077224
+    },
+    {
+      "id": "osm-13009967299",
+      "name": "Punto de carga Chevrolet Andar - Megataller",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2267124,
+      "lng": -75.5706348
+    },
+    {
+      "id": "osm-13009973824",
+      "name": "Punto de carga Tambo Jardín",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6887306,
+      "lng": -75.6069691
+    },
+    {
+      "id": "osm-13009973825",
+      "name": "Punto de carga Éxito Colina",
+      "owner": "MUBON",
+      "operator": "MUBON",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7346309,
+      "lng": -74.066414
+    },
+    {
+      "id": "osm-13009974014",
+      "name": "Punto de carga EDS Santa María (Sabaneta)",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.1532823,
+      "lng": -75.6195099
+    },
+    {
+      "id": "osm-13009974015",
+      "name": "Punto de carga CENS Ocaña",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 8.2539631,
+      "lng": -73.3594587
+    },
+    {
+      "id": "osm-13009981390",
+      "name": "Punto de carga EDS Texaco Vegas (Envigado)",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.1790815,
+      "lng": -75.5884153
+    },
+    {
+      "id": "osm-13009982737",
+      "name": "Punto de carga Hotel Cariongo (Pamplona)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 7.3731265,
+      "lng": -72.650768
+    },
+    {
+      "id": "osm-13009982804",
+      "name": "Punto de carga Chevrolet Autoshop (Neiva)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 2.9029868,
+      "lng": -75.2831229
+    },
+    {
+      "id": "osm-13009983193",
+      "name": "Punto de carga Chevrolet Autosuperior (Cali)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Cali",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.4696948,
+      "lng": -76.5092862
+    },
+    {
+      "id": "osm-13009987016",
+      "name": "Punto de carga Chevrolet Codiesel La Rosita (Bucaramanga)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bucaramanga",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 7.119034,
+      "lng": -73.1168457
+    },
+    {
+      "id": "osm-13009988556",
+      "name": "Punto de carga Taller Autos Bencar",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7252638,
+      "lng": -74.0562263
+    },
+    {
+      "id": "osm-13009989241",
+      "name": "Punto de carga Audi Colwagen (Medellín)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.214252,
+      "lng": -75.5810308
+    },
+    {
+      "id": "osm-13009993537",
+      "name": "Punto de carga La Glorieta II (Buga)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 3.8950255,
+      "lng": -76.31197
+    },
+    {
+      "id": "osm-13009998889",
+      "name": "Punto de carga EDS Terpel Cootracaime (Cajamarca)",
+      "owner": "Cootracaime",
+      "operator": "Cootracaime",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.440262,
+      "lng": -75.4316451
+    },
+    {
+      "id": "osm-13009999858",
+      "name": "Punto de carga Universidad de Antioquia",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2692386,
+      "lng": -75.5682439
+    },
+    {
+      "id": "osm-13010000994",
+      "name": "Universidad EAN (Bogotá)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6631245,
+      "lng": -74.0550994
+    },
+    {
+      "id": "osm-13010002306",
+      "name": "Punto de carga CENS C. C. Unicentro (Cúcuta)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 7.9167322,
+      "lng": -72.4936997
+    },
+    {
+      "id": "osm-13010002963",
+      "name": "Voltex Trinidad",
+      "owner": "Terpel",
+      "operator": "Terpel",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6226702,
+      "lng": -74.1244501
+    },
+    {
+      "id": "osm-13010019591",
+      "name": "Punto de carga Smartcharge San Lorenzo",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.7889766,
+      "lng": -73.0577999
+    },
+    {
+      "id": "osm-13010023212",
+      "name": "Punto de carga Salud Sura Portal del Genovés",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Barranquilla",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 11.0198765,
+      "lng": -74.8406099
+    },
+    {
+      "id": "osm-13010025702",
+      "name": "Punto de carga Centro Comercial Atlantis Plaza",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.666087,
+      "lng": -74.0559846
+    },
+    {
+      "id": "osm-13010029817",
+      "name": "Punto de carga Centro Comercial Carrera",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6070654,
+      "lng": -74.0728274
+    },
+    {
+      "id": "osm-13010031521",
+      "name": "Punto de carga Portal del Quindío",
+      "owner": "EPM",
+      "operator": "EPM",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5583993,
+      "lng": -75.6551769
+    },
+    {
+      "id": "osm-13010043978",
+      "name": "Punto de carga Concesionario Marcali (Bogotá)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6227779,
+      "lng": -74.0678119
+    },
+    {
+      "id": "osm-13010048854",
+      "name": "Punto de carga Parque Los Ejidos",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6149539,
+      "lng": -74.1008983
+    },
+    {
+      "id": "osm-13015491671",
+      "name": "Punto de carga Compensar Avenida 68",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6599674,
+      "lng": -74.099648
+    },
+    {
+      "id": "osm-13015563391",
+      "name": "Punto de carga Compensar Lagomar (Girardot)",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.3229585,
+      "lng": -74.7674069
+    },
+    {
+      "id": "osm-13017542768",
+      "name": "Punto de carga Unicentro",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7006429,
+      "lng": -74.041192
+    },
+    {
+      "id": "osm-13017555397",
+      "name": "Punto de carga Éxito de Modelia",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6603329,
+      "lng": -74.1190539
+    },
+    {
+      "id": "osm-13433412414",
+      "name": "Elmar NV",
+      "owner": "Elmar NV",
+      "operator": "Elmar NV",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 5444,
+        "currency": "COP",
+        "label": "$5.444 COP/kWh"
+      },
+      "lat": 12.5459782,
+      "lng": -70.0399774
+    },
+    {
+      "id": "osm-13725808889",
+      "name": "Meep Charging - Castilla Plaza",
+      "owner": "Meep",
+      "operator": "Meep",
+      "city": "Pereira",
+      "address": "Vía Cerritos",
+      "connectors": "Tipo 2 / Tipo 1",
+      "powerKw": 7.4,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.8036342,
+      "lng": -75.8326309
+    },
+    {
+      "id": "osm-13760035296",
+      "name": "Estación de Carga EV",
+      "owner": "Empresa de Energia de Pereira",
+      "operator": "Empresa de Energia de Pereira",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.8069787,
+      "lng": -75.8178657
+    },
+    {
+      "id": "osm-13829961510",
+      "name": "MEEP ENERGIA DE PEREIRA",
+      "owner": "MEEP",
+      "operator": "MEEP ENERGIA DE PEREIRA",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / Tipo 1",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1323,
+        "currency": "COP",
+        "label": "$1.323 COP/kWh"
+      },
+      "lat": 4.7572532,
+      "lng": -75.9329257
+    },
+    {
+      "id": "osm-13995048783",
+      "name": "Tesla Supercharger",
+      "owner": "Tesla Supercharger",
+      "operator": "Tesla",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1300,
+        "currency": "COP",
+        "label": "$1.300 COP/kWh"
+      },
+      "lat": 4.6670626,
+      "lng": -74.0531746
+    },
+    {
+      "id": "osm-13996694549",
+      "name": "Celsia",
+      "owner": "Ruta 62",
+      "operator": "Celsia",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.509684,
+      "lng": -74.7905077
+    },
+    {
+      "id": "osm-13996694551",
+      "name": "Celsia",
+      "owner": "Ruta 62",
+      "operator": "Celsia",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.5096382,
+      "lng": -74.7903324
+    },
+    {
+      "id": "osm-14006819639",
+      "name": "Estación de carga Hotel Parador del Gitano",
+      "owner": "Hotel Parador del Gitano",
+      "operator": "Hotel Parador del Gitano",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 1",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1800,
+        "currency": "COP",
+        "label": "$1.800 COP/kWh"
+      },
+      "lat": 5.9002554,
+      "lng": -74.7494098
+    },
+    {
+      "id": "osm-14077896807",
+      "name": "MEEP",
+      "owner": "MEEP",
+      "operator": "MEEP",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.812735,
+      "lng": -75.7736446
+    },
+    {
+      "id": "osm-14078698961",
+      "name": "Estación de Carga EV",
+      "owner": "Q-Volt",
+      "operator": "Q-Volt",
+      "city": "Barranquilla",
+      "address": "Ver ubicación en mapa",
+      "connectors": "CCS2",
+      "powerKw": 80,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 11.031498,
+      "lng": -74.8067163
+    },
+    {
+      "id": "osm-14158683631",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5406111,
+      "lng": -75.6655366
+    },
+    {
+      "id": "osm-14431678201",
+      "name": "enchufe Santa Bárbara",
+      "owner": "enchufe",
+      "operator": "enchufe",
+      "city": "Bogotá",
+      "address": "Calle 118A 14-10",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 9900,
+        "currency": "COP",
+        "label": "$9.900 COP/kWh"
+      },
+      "lat": 4.698,
+      "lng": -74.04075
+    },
+    {
+      "id": "osm-14455297701",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.7387667,
+      "lng": -74.0652521
+    },
+    {
+      "id": "osm-24587409",
+      "name": "Compensar",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Avenida Carrera 68",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.659962,
+      "lng": -74.0997097
+    },
+    {
+      "id": "osm-58069884",
+      "name": "Bolera Compensar",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Bogotá D.C.",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.6622847,
+      "lng": -74.1000082
+    },
+    {
+      "id": "osm-770877089",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Medellín / Valle de Aburrá",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.2740497,
+      "lng": -75.5926226
+    },
+    {
+      "id": "osm-1287510426",
+      "name": "Terpel V",
+      "owner": "ChargePoint",
+      "operator": "ChargePoint",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 5.4909617,
+      "lng": -73.4024536
+    },
+    {
+      "id": "osm-1307972111",
+      "name": "Terpel Voltex Diamante Bosconia",
+      "owner": "ChargePoint",
+      "operator": "ChargePoint",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 9.8922067,
+      "lng": -73.8336647
+    },
+    {
+      "id": "osm-1307974455",
+      "name": "Punto de carga Voltex Dagota",
+      "owner": "Voltex",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1550,
+        "currency": "COP",
+        "label": "$1.550 COP/kWh"
+      },
+      "lat": 7.1288924,
+      "lng": -73.5694616
+    },
+    {
+      "id": "osm-1380575644",
+      "name": "Punto de Recarga Aeropuerto Internacional Simón Bolívar de Maiquetía",
+      "owner": "Swing Energy",
+      "operator": "Swing Energy",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "CCS2 / Tipo 2",
+      "powerKw": 120,
+      "status": "OUTOFORDER",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 10.5964989,
+      "lng": -67.0010396
+    },
+    {
+      "id": "osm-1495331519",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Eje Cafetero",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 4.5358859,
+      "lng": -75.6719897
+    },
+    {
+      "id": "osm-1536405597",
+      "name": "Celsia",
+      "owner": "Ruta 62",
+      "operator": "Celsia",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Tarifa en app CPO"
+      },
+      "lat": 6.5097479,
+      "lng": -74.790261
+    },
+    {
+      "id": "osm-1547594564",
+      "name": "Terpel",
+      "owner": "Voltex",
+      "operator": "Terpel",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 15501,
+        "currency": "COP",
+        "label": "$15.501 COP/kWh"
+      },
+      "lat": 4.8658339,
+      "lng": -74.0368242
+    },
+    {
+      "id": "osm-1547813597",
+      "name": "Estación de Carga EV",
+      "owner": "Operador Privado",
+      "operator": "Operador Público",
+      "city": "Colombia",
+      "address": "Ver ubicación en mapa",
+      "connectors": "Tipo 2 / CCS2",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": null,
+        "currency": "COP",
+        "label": "Gratuita"
+      },
+      "lat": 4.8854587,
+      "lng": -74.0348689
     }
   ]
 }
