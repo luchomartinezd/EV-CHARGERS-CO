@@ -1,7 +1,8 @@
-name: Sincronizar Estaciones SIEM UPME
+name: Sincronizar Estaciones Colombia (SIEM UPME)
 
 on:
   schedule:
+    # Se ejecuta cada lunes a las 6:00 AM hora Colombia (11:00 UTC)
     - cron: '0 11 * * 1'
   workflow_dispatch:
 
@@ -18,7 +19,7 @@ jobs:
           cd repo
           git checkout main
 
-      - name: Sincronizar Ubicación, Disponibilidad, Tarifas y Dueño
+      - name: Descargar estaciones de toda Colombia y actualizar stations.json
         working-directory: repo
         run: |
           node << 'EOF'
@@ -26,16 +27,32 @@ jobs:
 
           const UPME_PUBLIC_URL = process.env.UPME_ENDPOINT || "";
 
-          const OVERPASS_QUERY = `
-            [out:json][timeout:25];
+          // Consulta nacional en OpenStreetMap usando el área oficial ISO3166-1 = CO (Colombia)
+          const OVERPASS_COLOMBIA = `
+            [out:json][timeout:45];
+            area["ISO3166-1"="CO"][admin_level=2]->.colombia;
             (
-              node["amenity"="charging_station"](4.45,-74.35,4.85,-73.95);
-              way["amenity"="charging_station"](4.45,-74.35,4.85,-73.95);
+              node["amenity"="charging_station"](area.colombia);
+              way["amenity"="charging_station"](area.colombia);
             );
             out center tags;
           `;
 
-          // Mapeo normalizado a los 4 pilares públicos de la Res. 40559 (SIEM-UPME)
+          // Clasificación rápida de ciudad/región por coordenadas si el nodo no trae addr:city
+          function inferCity(lat, lng, cityTag) {
+            if (cityTag) return cityTag;
+            if (lat >= 4.45 && lat <= 4.85 && lng >= -74.35 && lng <= -73.95) {
+              return (lat < 4.605 && lng < -74.18) ? "Soacha" : "Bogotá D.C.";
+            }
+            if (lat >= 6.10 && lat <= 6.45 && lng >= -75.70 && lng <= -75.45) return "Medellín / Valle de Aburrá";
+            if (lat >= 3.30 && lat <= 3.55 && lng >= -76.60 && lng <= -76.45) return "Cali";
+            if (lat >= 10.90 && lat <= 11.10 && lng >= -74.90 && lng <= -74.75) return "Barranquilla";
+            if (lat >= 10.35 && lat <= 10.50 && lng >= -75.60 && lng <= -75.45) return "Cartagena";
+            if (lat >= 7.05 && lat <= 7.20 && lng >= -73.20 && lng <= -73.05) return "Bucaramanga";
+            if (lat >= 4.40 && lat <= 5.15 && lng >= -75.80 && lng <= -75.40) return "Eje Cafetero";
+            return "Colombia";
+          }
+
           function mapOcpiObject(loc, idx) {
             const evses = Array.isArray(loc.evses) ? loc.evses : [];
             const connectors = evses.flatMap(e => e.connectors || []);
@@ -45,17 +62,15 @@ jobs:
             ).filter(Boolean))];
             const maxWatts = Math.max(0, ...connectors.map(c => Number(c.max_electric_power || 0)));
             const hasFree = evses.some(e => e.status === "AVAILABLE");
-
-            // Extraer tarifa si viene embebida en extensión o módulo Tariffs
             const tariffPrice = loc.tariff?.price || loc.price_kwh || null;
 
             return {
               id: loc.id || `siem-${idx + 1}`,
-              name: loc.name || "Estación SIEM",
+              name: loc.name || "Estación SIEM Colombia",
               owner: loc.owner?.name || loc.operator?.name || "Propietario no reportado",
               operator: loc.operator?.name || loc.owner?.name || "Operador CPO",
-              city: loc.city || "Bogotá D.C.",
-              address: loc.address || "Ver en mapa",
+              city: loc.city || "Colombia",
+              address: loc.address || "Ver ubicación en mapa",
               connectors: standards.length ? standards.join(" / ") : "Tipo 2 / CCS2",
               powerKw: maxWatts > 0 ? Math.round(maxWatts / 1000) : 0,
               status: evses.length > 0 ? (hasFree ? "AVAILABLE" : evses[0].status) : "UNKNOWN",
@@ -70,11 +85,11 @@ jobs:
           async function run() {
             const current = fs.existsSync("stations.json")
               ? JSON.parse(fs.readFileSync("stations.json", "utf8"))
-              : { updatedAt: "", standard: "OCPI 2.2.1 · SIEM UPME", stations: [] };
+              : { updatedAt: "", standard: "OCPI 2.2.1 · SIEM UPME Colombia", stations: [] };
 
             let synced = false;
 
-            // 1. Si hay endpoint público oficial configurado en UPME_ENDPOINT (SIEM / datos.gov.co)
+            // 1. Fuente oficial UPME / Datos Abiertos (sin filtro de departamento)
             if (UPME_PUBLIC_URL) {
               try {
                 const res = await fetch(UPME_PUBLIC_URL, { headers: { "Accept": "application/json" } });
@@ -86,27 +101,31 @@ jobs:
                     const a = item.attributes || item;
                     const g = item.geometry || {};
                     const price = Number(a.tarifa_kwh || a.precio_kwh || a.price || 0);
+                    const lat = Number(a.latitud || a.latitude || g.y || 0);
+                    const lng = Number(a.longitud || a.longitude || g.x || 0);
+
                     return {
                       id: a.id || `upme-${idx + 1}`,
-                      name: a.nombre_estacion || a.name || "Estación Pública",
+                      name: a.nombre_estacion || a.name || "Estación Pública Colombia",
                       owner: a.propietario || a.dueno || a.owner || a.operador || "Empresa Propietaria",
                       operator: a.operador || a.operator || "Operador CPO",
-                      city: a.municipio || a.city || "Bogotá / Cundinamarca",
-                      address: a.direccion || a.address || "Ver en mapa",
+                      city: inferCity(lat, lng, a.municipio || a.city),
+                      address: a.direccion || a.address || "Ver ubicación en mapa",
                       connectors: a.tipo_conector || a.connectors || "Tipo 2 / CCS2",
                       powerKw: Number(a.potencia_kw || a.powerKw || 0),
                       status: (a.estado || a.status || "AVAILABLE").toUpperCase(),
                       tariff: price > 0
                         ? { priceKwh: price, currency: "COP", label: `$${price.toLocaleString("es-CO")} COP/kWh` }
                         : { priceKwh: null, currency: "COP", label: "Tarifa regulada CPO" },
-                      lat: Number(a.latitud || a.latitude || g.y || 0),
-                      lng: Number(a.longitud || a.longitude || g.x || 0)
+                      lat,
+                      lng
                     };
                   }).filter(s => s.lat !== 0 && s.lng !== 0);
 
                   if (mapped.length > 0) {
                     current.stations = mapped;
                     synced = true;
+                    console.log(`Sincronizadas ${mapped.length} estaciones en toda Colombia desde UPME.`);
                   }
                 }
               } catch (e) {
@@ -114,13 +133,13 @@ jobs:
               }
             }
 
-            // 2. Respaldo abierto desde OpenStreetMap Overpass (Bogotá & Soacha)
+            // 2. Consulta nacional abierta en OpenStreetMap (ISO3166-1 = CO)
             if (!synced) {
               try {
                 const res = await fetch("https://overpass-api.de/api/interpreter", {
                   method: "POST",
                   headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                  body: "data=" + encodeURIComponent(OVERPASS_QUERY)
+                  body: "data=" + encodeURIComponent(OVERPASS_COLOMBIA)
                 });
                 if (res.ok) {
                   const data = await res.json();
@@ -131,6 +150,9 @@ jobs:
                     const conns = [];
                     if (t["socket:type2_combo"] || t["socket:ccs2"]) conns.push("CCS2");
                     if (t["socket:type2"]) conns.push("Tipo 2");
+                    if (t["socket:type1"]) conns.push("Tipo 1");
+                    if (t["socket:chademo"]) conns.push("CHAdeMO");
+
                     const pRaw = t["socket:type2_combo:output"] || t["socket:type2:output"] || t["output"] || "0";
                     const powerKw = parseFloat(String(pRaw).replace(/[^\d.]/g, "")) || 0;
                     const feeRaw = t["charge"] || t["fee:amount"] || "";
@@ -138,10 +160,10 @@ jobs:
 
                     return {
                       id: `osm-${el.id || idx + 1}`,
-                      name: t.name || t.operator || "Estación EV",
+                      name: t.name || t.operator || "Estación de Carga EV",
                       owner: t.owner || t.brand || t.operator || "Operador Privado",
                       operator: t.operator || t.brand || "Operador Público",
-                      city: t["addr:city"] || (lat < 4.605 && lng < -74.18 ? "Soacha" : "Bogotá D.C."),
+                      city: inferCity(lat, lng, t["addr:city"]),
                       address: t["addr:street"] ? `${t["addr:street"]} ${t["addr:housenumber"] || ""}`.trim() : "Ver ubicación en mapa",
                       connectors: conns.length ? conns.join(" / ") : "Tipo 2 / CCS2",
                       powerKw,
@@ -156,6 +178,7 @@ jobs:
 
                   if (mapped.length > 0) {
                     current.stations = mapped;
+                    console.log(`Sincronizadas ${mapped.length} estaciones en toda Colombia desde OSM.`);
                   }
                 }
               } catch (e) {
@@ -177,7 +200,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add stations.json
           if ! git diff --staged --quiet; then
-            git commit -m "Sync SIEM fields: location, status, tariffs, owner"
+            git commit -m "Sync EV charging stations across Colombia"
             git push origin main
           else
             echo "Sin cambios en stations.json"
