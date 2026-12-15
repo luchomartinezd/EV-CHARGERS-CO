@@ -187,13 +187,27 @@ const OCPI_META = {
   UNKNOWN: { label: "UNKNOWN · Sin dato", color: "#9CA3AF" }
 };
 
-// Inicializar mapa oscuro (CartoDB Dark Matter)
-const map = L.map("map", { zoomControl: false }).setView([userCoords.lat, userCoords.lng], 12);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+// Capas de OpenStreetMap (Oficial Estándar + Oscura)
+const osmStandard = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 19
+});
+
+const osmDark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
   attribution: "&copy; OpenStreetMap &copy; CARTO",
   maxZoom: 19
-}).addTo(map);
-L.control.zoom({ position: "bottomright" }).addTo(map);
+});
+
+const map = L.map("map", {
+  zoomControl: false,
+  layers: [osmStandard] // Arranca con el mapa oficial de OpenStreetMap
+}).setView([userCoords.lat, userCoords.lng], 12);
+
+L.control.layers(
+  { "🗺️ OpenStreetMap": osmStandard, "🌙 Modo Oscuro": osmDark },
+  null,
+  { position: "topright" }
+).addTo(map);
 
 let markersLayer = L.layerGroup().addTo(map);
 let userMarker = L.circleMarker([userCoords.lat, userCoords.lng], {
