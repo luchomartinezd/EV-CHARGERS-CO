@@ -1,4 +1,4 @@
-name: Sincronizar Estaciones UPME SIEM
+name: Sincronizar Estaciones Bogotá y Cundinamarca
 
 on:
   schedule:
@@ -18,91 +18,69 @@ jobs:
           cd repo
           git checkout main
 
-      - name: Sincronizar esquema SIEM UPME (OCPI 2.2.1)
+      - name: Descargar estaciones reales (Bogotá & Cundinamarca) y actualizar stations.json
         working-directory: repo
         run: |
           node << 'EOF'
           const fs = require("fs");
 
-          // URL de consulta pública (Datos Abiertos Colombia / visor público SIEM)
-          const PUBLIC_SOURCE = process.env.UPME_ENDPOINT || "";
-
-          const CONNECTOR_LABELS = {
-            "IEC_62196_T2": "Tipo 2",
-            "IEC_62196_T2_COMBO": "CCS2",
-            "IEC_62196_T1": "Tipo 1",
-            "IEC_62196_T1_COMBO": "CCS1",
-            "CHADEMO": "CHAdeMO",
-            "GBT_DC": "GB/T DC",
-            "GBT_AC": "GB/T AC"
-          };
-
-          function mapOcpiLocation(loc, idx) {
-            const evses = Array.isArray(loc.evses) ? loc.evses : [];
-            const allConnectors = evses.flatMap(e => e.connectors || []);
-            const standards = [...new Set(allConnectors.map(c => CONNECTOR_LABELS[c.standard] || c.standard).filter(Boolean))];
-            const maxWatts = Math.max(0, ...allConnectors.map(c => Number(c.max_electric_power || 0)));
-            const hasAvailable = evses.some(e => e.status === "AVAILABLE");
-
-            return {
-              id: loc.id || `siem-${idx + 1}`,
-              name: loc.name || "Estación SIEM UPME",
-              operator: loc.operator?.name || "Operador CPO",
-              city: loc.city || "Bogotá D.C.",
-              address: loc.address || "Ver en mapa",
-              connectors: standards.length > 0 ? standards.join(" / ") : "Tipo 2 / CCS2",
-              powerKw: maxWatts > 0 ? Math.round(maxWatts / 1000) : 0,
-              status: evses.length > 0 ? (hasAvailable ? "AVAILABLE" : evses[0].status) : "UNKNOWN",
-              lat: Number(loc.coordinates?.latitude || 0),
-              lng: Number(loc.coordinates?.longitude || 0)
-            };
-          }
+          // Consulta abierta Overpass API (OpenStreetMap) para Bogotá y Soacha/Cundinamarca
+          const query = `
+            [out:json][timeout:25];
+            (
+              node["amenity"="charging_station"](4.45,-74.35,4.85,-73.95);
+              way["amenity"="charging_station"](4.45,-74.35,4.85,-73.95);
+            );
+            out center tags;
+          `;
 
           async function run() {
             const current = fs.existsSync("stations.json")
               ? JSON.parse(fs.readFileSync("stations.json", "utf8"))
               : { updatedAt: "", standard: "OCPI 2.2.1 · SIEM UPME", stations: [] };
 
-            if (PUBLIC_SOURCE) {
-              try {
-                const res = await fetch(PUBLIC_SOURCE, {
-                  headers: { "User-Agent": "EVChargersCO/1.0", "Accept": "application/json" }
-                });
-                if (res.ok) {
-                  const payload = await res.json();
-                  const items = Array.isArray(payload) ? payload : (payload.data || payload.features || []);
+            const res = await fetch("https://overpass-api.de/api/interpreter", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: "data=" + encodeURIComponent(query)
+            });
 
-                  const mapped = items
-                    .map((item, idx) => {
-                      // Soporta objeto OCPI Location nativo o fila plana de Datos Abiertos
-                      if (item.coordinates && item.evses) return mapOcpiLocation(item, idx);
-                      const attrs = item.attributes || item;
-                      const geom = item.geometry || {};
-                      return {
-                        id: attrs.id || attrs.OBJECTID || `upme-${idx + 1}`,
-                        name: attrs.nombre_estacion || attrs.name || attrs.ESTACION || "Estación Pública",
-                        operator: attrs.operador || attrs.operator || attrs.OPERADOR || "Operador",
-                        city: attrs.municipio || attrs.city || attrs.MUNICIPIO || "Bogotá / Cundinamarca",
-                        address: attrs.direccion || attrs.address || attrs.DIRECCION || "Ver en mapa",
-                        connectors: attrs.tipo_conector || attrs.connectors || "Tipo 2 / CCS2",
-                        powerKw: Number(attrs.potencia_kw || attrs.powerKw || 0),
-                        status: attrs.status || "AVAILABLE",
-                        lat: Number(attrs.latitud || attrs.latitude || geom.y || 0),
-                        lng: Number(attrs.longitud || attrs.longitude || geom.x || 0)
-                      };
-                    })
-                    .filter(s =>
-                      s.lat !== 0 && s.lng !== 0 &&
-                      ((s.city || "").toLowerCase().includes("bogot") || (s.city || "").toLowerCase().includes("soacha") || (s.city || "").toLowerCase().includes("cundinamarca"))
-                    );
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const elements = data.elements || [];
 
-                  if (mapped.length > 0) {
-                    current.stations = mapped;
-                    console.log(`Sincronizadas ${mapped.length} estaciones bajo estándar OCPI 2.2.1.`);
-                  }
-                }
-              } catch (err) {
-                console.log("Conservando base local:", err.message);
+            if (elements.length > 0) {
+              const mapped = elements.map((el, idx) => {
+                const tags = el.tags || {};
+                const lat = el.lat || el.center?.lat || 0;
+                const lng = el.lon || el.center?.lon || 0;
+
+                const conns = [];
+                if (tags["socket:type2_combo"] || tags["socket:ccs2"]) conns.push("CCS2");
+                if (tags["socket:type2"]) conns.push("Tipo 2");
+                if (tags["socket:type1"]) conns.push("Tipo 1");
+                if (tags["socket:chademo"]) conns.push("CHAdeMO");
+
+                const powerRaw = tags["socket:type2_combo:output"] || tags["socket:type2:output"] || tags["output"] || "0";
+                const powerKw = parseFloat(String(powerRaw).replace(/[^\d.]/g, "")) || 0;
+
+                return {
+                  id: `osm-${el.id || idx + 1}`,
+                  name: tags.name || tags.operator || "Estación de Carga EV",
+                  operator: tags.operator || tags.brand || "Operador Público",
+                  city: tags["addr:city"] || (lat < 4.605 && lng < -74.18 ? "Soacha" : "Bogotá D.C."),
+                  address: tags["addr:street"] ? `${tags["addr:street"]} ${tags["addr:housenumber"] || ""}`.trim() : "Ver ubicación en mapa",
+                  connectors: conns.length > 0 ? conns.join(" / ") : "Tipo 2 / CCS2",
+                  powerKw,
+                  status: tags.access === "no" ? "OUTOFORDER" : "AVAILABLE",
+                  lat,
+                  lng
+                };
+              }).filter(s => s.lat !== 0 && s.lng !== 0);
+
+              if (mapped.length > 0) {
+                current.stations = mapped;
+                console.log(`Sincronizadas ${mapped.length} estaciones reales en Bogotá y Soacha.`);
               }
             }
 
@@ -110,7 +88,7 @@ jobs:
             fs.writeFileSync("stations.json", JSON.stringify(current, null, 2));
           }
 
-          run();
+          run().catch(err => console.log("Error controlado:", err.message));
           EOF
 
       - name: Guardar cambios en el repositorio
@@ -120,7 +98,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add stations.json
           if ! git diff --staged --quiet; then
-            git commit -m "Sync SIEM UPME OCPI 2.2.1 schema"
+            git commit -m "Sync live EV stations Bogotá & Soacha"
             git push origin main
           else
             echo "Sin cambios en stations.json"
