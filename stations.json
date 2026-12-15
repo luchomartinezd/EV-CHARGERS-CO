@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T05:33:59.125Z",
+  "updatedAt": "2026-12-15T05:45:48.729Z",
   "standard": "OCPI 2.2.1 · SIEM UPME",
   "stations": [
     {
@@ -91,6 +91,28 @@
       "lng": -75.5981622
     },
     {
+      "id": "osm-4167714789",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.0832055,
+      "lng": -78.46742
+    },
+    {
       "id": "osm-4183850706",
       "name": "Operador Registrado · Colombia",
       "owner": "Red Pública Electromovilidad CO",
@@ -135,6 +157,28 @@
       "lng": -73.1366164
     },
     {
+      "id": "osm-4221931989",
+      "name": "G&S SEGURIDAD CONTRA INCENDIOS",
+      "owner": "G&S SEGURIDAD CONTRA INCENDIOS",
+      "operator": "G&S SEGURIDAD CONTRA INCENDIOS",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.3375328,
+      "lng": -78.4397492
+    },
+    {
       "id": "osm-4228100589",
       "name": "Compañia de Puertos Asociados COMPAS S.A. · Cartagena",
       "owner": "Compañia de Puertos Asociados COMPAS S.A.",
@@ -157,6 +201,28 @@
       "lng": -75.5233343
     },
     {
+      "id": "osm-4234096125",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1510077,
+      "lng": -78.4844253
+    },
+    {
       "id": "osm-4269724992",
       "name": "Operador Registrado · Colombia",
       "owner": "Red Pública Electromovilidad CO",
@@ -177,6 +243,28 @@
       },
       "lat": 10.3993383,
       "lng": -71.4684266
+    },
+    {
+      "id": "osm-4382817689",
+      "name": "Estación de carga vehiculos electricos 16A",
+      "owner": "epe",
+      "operator": "epe",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.166601,
+      "lng": -78.4718108
     },
     {
       "id": "osm-4428330890",
@@ -311,6 +399,28 @@
       "lng": -75.8588404
     },
     {
+      "id": "osm-4883439123",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1402882,
+      "lng": -78.4997413
+    },
+    {
       "id": "osm-4919717422",
       "name": "Terpel Voltex · Colombia",
       "owner": "Organización Terpel S.A.",
@@ -355,6 +465,28 @@
       "lng": -75.5595502
     },
     {
+      "id": "osm-5214722622",
+      "name": "Estación Sur · Colombia",
+      "owner": "Estación Sur",
+      "operator": "Estación Sur",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.7083259,
+      "lng": -76.8867685
+    },
+    {
       "id": "osm-5223516622",
       "name": "hotel las olas · Colombia",
       "owner": "hotel las olas",
@@ -375,6 +507,72 @@
       },
       "lat": 10.3437219,
       "lng": -75.4870299
+    },
+    {
+      "id": "osm-5359978022",
+      "name": "Amc centro de distribución · Colombia",
+      "owner": "Amc centro de distribución",
+      "operator": "Amc centro de distribución",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1104369,
+      "lng": -78.443489
+    },
+    {
+      "id": "osm-5383659634",
+      "name": "Quicentro Shopping - KIA Motors · Colombia",
+      "owner": "Quicentro Shopping - KIA Motors",
+      "operator": "Quicentro Shopping - KIA Motors",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "2x Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1760953,
+      "lng": -78.4790763
+    },
+    {
+      "id": "osm-5506587121",
+      "name": "Distribuidora de Gas · Colombia",
+      "owner": "Distribuidora de Gas",
+      "operator": "Distribuidora de Gas",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -1.4976148,
+      "lng": -78.0631854
     },
     {
       "id": "osm-5607919121",
@@ -441,6 +639,28 @@
       },
       "lat": 4.7919288,
       "lng": -75.7359131
+    },
+    {
+      "id": "osm-6213164687",
+      "name": "andes fanny 1 · Colombia",
+      "owner": "andes fanny 1",
+      "operator": "andes fanny 1",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1738961,
+      "lng": -76.3543747
     },
     {
       "id": "osm-6326550385",
@@ -529,6 +749,28 @@
       },
       "lat": 2.1708575,
       "lng": -72.1472326
+    },
+    {
+      "id": "osm-6721301086",
+      "name": "Gabarra 🛥 · Colombia",
+      "owner": "Gabarra 🛥",
+      "operator": "Gabarra 🛥",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.00949,
+      "lng": -76.6376092
     },
     {
       "id": "osm-6876702735",
@@ -888,6 +1130,28 @@
       "lng": -78.992658
     },
     {
+      "id": "osm-9002277117",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -3.6301235,
+      "lng": -78.5702272
+    },
+    {
       "id": "osm-9014326117",
       "name": "Operador Registrado · Colombia",
       "owner": "Red Pública Electromovilidad CO",
@@ -1090,6 +1354,28 @@
       "lng": -74.6099104
     },
     {
+      "id": "osm-9896540217",
+      "name": "DF2",
+      "owner": "Administración DF2",
+      "operator": "Punto de Carga Comercial",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -3.4041769,
+      "lng": -78.5813383
+    },
+    {
       "id": "osm-9902522850",
       "name": "Punto de carga Voltex El Encierro (Medellín)",
       "owner": "Organización Terpel S.A.",
@@ -1198,6 +1484,28 @@
       },
       "lat": 4.5188674,
       "lng": -75.6892903
+    },
+    {
+      "id": "osm-10022332618",
+      "name": "Electro linera Centro sur",
+      "owner": "Centro sur",
+      "operator": "Centro sur",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "3x Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.9041947,
+      "lng": -78.9840627
     },
     {
       "id": "osm-10047349917",
@@ -1442,6 +1750,490 @@
       "lng": -73.7988582
     },
     {
+      "id": "osm-11940275969",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1228446,
+      "lng": -78.4748872
+    },
+    {
+      "id": "osm-11956120670",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -1.3562976,
+      "lng": -78.6172625
+    },
+    {
+      "id": "osm-11964744323",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1580343,
+      "lng": -78.4862093
+    },
+    {
+      "id": "osm-11964763943",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1874428,
+      "lng": -78.4920558
+    },
+    {
+      "id": "osm-11964764028",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1681421,
+      "lng": -78.4724822
+    },
+    {
+      "id": "osm-11964773148",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.2042916,
+      "lng": -78.425881
+    },
+    {
+      "id": "osm-11964779462",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.183767,
+      "lng": -78.5000212
+    },
+    {
+      "id": "osm-11964780753",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1580321,
+      "lng": -78.4982737
+    },
+    {
+      "id": "osm-11964787609",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1739635,
+      "lng": -78.478879
+    },
+    {
+      "id": "osm-11964794795",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1205272,
+      "lng": -78.3599809
+    },
+    {
+      "id": "osm-11964795774",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.2171039,
+      "lng": -78.511948
+    },
+    {
+      "id": "osm-11964804148",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1990846,
+      "lng": -78.4314222
+    },
+    {
+      "id": "osm-11964808492",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1693649,
+      "lng": -78.4914426
+    },
+    {
+      "id": "osm-11964815376",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1984796,
+      "lng": -78.4362984
+    },
+    {
+      "id": "osm-11964818069",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1886685,
+      "lng": -78.4871537
+    },
+    {
+      "id": "osm-11964821497",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.1874836,
+      "lng": -78.4840073
+    },
+    {
+      "id": "osm-11964830764",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.2951181,
+      "lng": -78.5585986
+    },
+    {
+      "id": "osm-11964831108",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -0.2820348,
+      "lng": -78.5434218
+    },
+    {
+      "id": "osm-11964833915",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.2153139,
+      "lng": -78.5058501
+    },
+    {
+      "id": "osm-11964834123",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.2715677,
+      "lng": -78.5292965
+    },
+    {
+      "id": "osm-11964848211",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.3265173,
+      "lng": -78.4434649
+    },
+    {
+      "id": "osm-12042443313",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.0913716,
+      "lng": -78.4475206
+    },
+    {
       "id": "osm-12116274742",
       "name": "Punto de carga Voltex Altoque Cogua",
       "owner": "Organización Terpel S.A.",
@@ -1535,6 +2327,28 @@
       },
       "lat": 6.9980135,
       "lng": -73.0521321
+    },
+    {
+      "id": "osm-12362109911",
+      "name": "EDF · Colombia",
+      "owner": "EDF",
+      "operator": "EDF",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -3.7768839,
+      "lng": -78.7862001
     },
     {
       "id": "osm-12452877366",
@@ -3385,6 +4199,314 @@
       "lng": -74.1190539
     },
     {
+      "id": "osm-13290683318",
+      "name": "Kia · Colombia",
+      "owner": "Kia",
+      "operator": "Kia",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.9052742,
+      "lng": -79.0044754
+    },
+    {
+      "id": "osm-13480940838",
+      "name": "Condor Energy · Colombia",
+      "owner": "Condor Energy",
+      "operator": "Condor Energy",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "18x Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.913308,
+      "lng": -78.9893624
+    },
+    {
+      "id": "osm-13610790392",
+      "name": "Universidad del Azuay · Colombia",
+      "owner": "Universidad del Azuay",
+      "operator": "Universidad del Azuay",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.9196662,
+      "lng": -79.0012308
+    },
+    {
+      "id": "osm-13610790393",
+      "name": "Mirasol Chevrolet · Colombia",
+      "owner": "Mirasol Chevrolet",
+      "operator": "Mirasol Chevrolet",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.8938204,
+      "lng": -78.9936976
+    },
+    {
+      "id": "osm-13610821463",
+      "name": "BYD Colombia · Colombia",
+      "owner": "Motorysa S.A.",
+      "operator": "BYD Colombia",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "2x Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -2.8941931,
+      "lng": -78.9942314
+    },
+    {
+      "id": "osm-13610821464",
+      "name": "Portal Artesanal · Colombia",
+      "owner": "Portal Artesanal",
+      "operator": "Portal Artesanal",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.8983751,
+      "lng": -78.996962
+    },
+    {
+      "id": "osm-13610821465",
+      "name": "centro comercial milenium plaza · Colombia",
+      "owner": "centro comercial milenium plaza",
+      "operator": "centro comercial milenium plaza",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -2.9060188,
+      "lng": -79.0025396
+    },
+    {
+      "id": "osm-13610821466",
+      "name": "Parque de la madre · Colombia",
+      "owner": "Parque de la madre",
+      "operator": "Parque de la madre",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -2.9047559,
+      "lng": -79.0043688
+    },
+    {
+      "id": "osm-13610833005",
+      "name": "Mavesa Cuenca · Colombia",
+      "owner": "Mavesa Cuenca",
+      "operator": "Mavesa Cuenca",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.8934071,
+      "lng": -78.9623488
+    },
+    {
+      "id": "osm-13610833006",
+      "name": "Mavesa Ecuador · Colombia",
+      "owner": "Mavesa Ecuador",
+      "operator": "Mavesa Ecuador",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -2.8950624,
+      "lng": -78.9632613
+    },
+    {
+      "id": "osm-13610838184",
+      "name": "Gasolinera Panaamericana · Colombia",
+      "owner": "Gasolinera Panaamericana",
+      "operator": "Gasolinera Panaamericana",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -1.3264286,
+      "lng": -78.5432983
+    },
+    {
+      "id": "osm-13610838185",
+      "name": "Electroliniera ISTT · Colombia",
+      "owner": "Electroliniera ISTT",
+      "operator": "Electroliniera ISTT",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -1.2682699,
+      "lng": -78.6114043
+    },
+    {
+      "id": "osm-13610849017",
+      "name": "Samari Spa Resort · Colombia",
+      "owner": "Samari Spa Resort",
+      "operator": "Samari Spa Resort",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -1.3952472,
+      "lng": -78.4082043
+    },
+    {
+      "id": "osm-13610849018",
+      "name": "Casa Verde · Colombia",
+      "owner": "Casa Verde",
+      "operator": "Casa Verde",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -1.3944816,
+      "lng": -78.4053485
+    },
+    {
       "id": "osm-13725808889",
       "name": "Meep Charging - Castilla Plaza",
       "owner": "Meep",
@@ -3608,6 +4730,28 @@
       "lng": -75.6655366
     },
     {
+      "id": "osm-14421653823",
+      "name": "KIA cargador de carros",
+      "owner": "Administración KIA cargador de carros",
+      "operator": "Punto de Carga Comercial",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -2.8925451,
+      "lng": -78.9610205
+    },
+    {
       "id": "osm-14431678201",
       "name": "enchufe Santa Bárbara",
       "owner": "enchufe",
@@ -3740,6 +4884,28 @@
       "lng": -73.4024536
     },
     {
+      "id": "osm-1300101158",
+      "name": "Operador Registrado · Colombia",
+      "owner": "Red Pública Electromovilidad CO",
+      "operator": "Operador Registrado",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 1350,
+        "currency": "COP",
+        "label": "~$1.350 COP/kWh",
+        "isEstimated": true
+      },
+      "lat": -0.0914265,
+      "lng": -78.4475666
+    },
+    {
       "id": "osm-1307972111",
       "name": "Terpel Voltex Diamante Bosconia",
       "owner": "Organización Terpel S.A.",
@@ -3805,6 +4971,50 @@
       },
       "lat": 10.5964989,
       "lng": -67.0010396
+    },
+    {
+      "id": "osm-1457064855",
+      "name": "Corporación Favorita · Colombia",
+      "owner": "Corporación Favorita",
+      "operator": "Corporación Favorita",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "3x Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -0.2153674,
+      "lng": -78.3946292
+    },
+    {
+      "id": "osm-1457064856",
+      "name": "Corporación Favorita · Colombia",
+      "owner": "Corporación Favorita",
+      "operator": "Corporación Favorita",
+      "city": "Colombia",
+      "address": "Ver ubicación exacta en mapa",
+      "connectorTypes": [
+        "Tipo 2"
+      ],
+      "connectors": "3x Tipo 2 (7.4 kW)",
+      "powerKw": 0,
+      "status": "AVAILABLE",
+      "tariff": {
+        "priceKwh": 0,
+        "currency": "COP",
+        "label": "Gratuita ($0 COP)",
+        "isEstimated": false
+      },
+      "lat": -0.2153579,
+      "lng": -78.3945955
     },
     {
       "id": "osm-1495331519",
