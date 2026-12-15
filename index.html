@@ -233,7 +233,6 @@
 <script>
 const LIVE_JSON_URL = "https://raw.githubusercontent.com/luchomartinezd/EV-CHARGERS-CO/main/stations.json";
 
-let userCoords = { lat: 4.5975, lng: -74.2255 }; // Ciudad Verde, Soacha
 let allStations = [];
 let activeFilter = "ALL";
 
@@ -322,8 +321,7 @@ function buildDynamicFilters() {
       id: `CONN:${t}`,
       label: `${["CCS2", "CCS1", "CHAdeMO", "GB/T DC", "Tesla NACS"].includes(t) ? "⚡" : "🔌"} ${t} (${typeCounts[t]})`
     })),
-    { id: "FREE", label: "🆓 Gratuitas" },
-    { id: "SOACHA", label: "📍 Soacha" }
+  
   ];
 
   const container = document.getElementById("dynamic-filters");
@@ -382,8 +380,6 @@ function closeSheet() {
 function renderMarkers() {
   const filtered = allStations.filter(s => {
     if (activeFilter === "AVAILABLE") return (s.status || "").toUpperCase() === "AVAILABLE";
-    if (activeFilter === "FREE") return s.tariff?.priceKwh === 0;
-    if (activeFilter === "SOACHA") return (s.city || "").toLowerCase().includes("soacha");
     if (activeFilter.startsWith("CONN:")) {
       const target = activeFilter.replace("CONN:", "");
       if (Array.isArray(s.connectorTypes)) return s.connectorTypes.includes(target);
